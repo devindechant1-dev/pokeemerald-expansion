@@ -318,6 +318,56 @@ jobs:
           with p.open('a') as f: f.write('\n=== TRAINER_COLOSSEUM_PYRITE ===\nName: RIDER\nClass: Triathlete\nPic: Cycling Triathlete M\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nMakuhita\nLevel: 27\n\nMeditite\nLevel: 27\n')
           PY
 
+      - name: Add Outskirt Stand exploration and roadside services
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          p=Path('data/maps/OutskirtStandExterior/map.json')
+          d=json.loads(p.read_text())
+          base=d['object_events'][0]
+          base['local_id']='LOCALID_OUTSKIRT_WILLIE'
+          d['object_events'] += [
+              dict(base,local_id='LOCALID_OUTSKIRT_MECHANIC',x=5,y=8,script='OutskirtStand_Mechanic'),
+              dict(base,local_id='LOCALID_OUTSKIRT_KEEPER',graphics_id='OBJ_EVENT_GFX_MART_EMPLOYEE',x=17,y=10,script='OutskirtStand_Heal'),
+              dict(base,local_id='LOCALID_OUTSKIRT_TRAVELER',graphics_id='OBJ_EVENT_GFX_MAN_1',x=8,y=13,script='OutskirtStand_Rumor')]
+          d['bg_events']=[dict(type='sign',x=12,y=5,elevation=0,player_facing_dir='BG_EVENT_PLAYER_FACING_ANY',script='OutskirtStand_Sign')]
+          p.write_text(json.dumps(d,indent=2)+'\n')
+          p=Path('data/maps/OutskirtStandExterior/scripts.inc')
+          with p.open('a') as f: f.write("""
+          OutskirtStand_Mechanic::
+              msgbox OutskirtStand_MechanicText, MSGBOX_NPC
+              end
+          OutskirtStand_Heal::
+              lock
+              faceplayer
+              special HealPlayerParty
+              msgbox OutskirtStand_HealText, MSGBOX_DEFAULT
+              release
+              end
+          OutskirtStand_Rumor::
+              msgbox OutskirtStand_RumorText, MSGBOX_NPC
+              end
+          OutskirtStand_Sign::
+              msgbox OutskirtStand_SignText, MSGBOX_SIGN
+              end
+          OutskirtStand_MechanicText:
+              .string "The old railway is quiet now.\\pMost folks travel by motorbike.$"
+          OutskirtStand_HealText:
+              .string "Take a rest before the long road.\\pYour partners are feeling better!$"
+          OutskirtStand_RumorText:
+              .string "I heard TEAM SNAGEM lost something\\nimportant. They are furious!$"
+          OutskirtStand_SignText:
+              .string "OUTSKIRT STAND\\pRoadside rest and supplies.\\nEastbound: PHENAC CITY.$"
+          """.replace('    ','\t'))
+          p=Path('data/layouts/OutskirtStandExterior/map.bin')
+          tiles=list(struct.unpack('<432H',p.read_bytes()))
+          # Add irregular rocky outcrops, keeping the central travel corridor clear.
+          for x,y in [(2,6),(3,6),(3,7),(21,8),(20,8),(21,9),(2,15),(3,15),(20,15),(21,15),(7,2),(8,2),(16,2),(17,2)]:
+              tiles[y*24+x]=0x0471
+          p.write_bytes(struct.pack('<432H',*tiles))
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
