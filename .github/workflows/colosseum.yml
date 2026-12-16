@@ -453,6 +453,51 @@ jobs:
           p.write_bytes(struct.pack('<432H',*tiles))
           PY
 
+      - name: Furnish diner and stage motorcycle pursuit
+        run: |
+          python3 - <<'PY'
+          import json, shutil
+          from pathlib import Path
+          def load(p): return json.loads(Path(p).read_text())
+          def save(p,d): Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          p='data/layouts/layouts.json'
+          d=load(p)
+          diner=next(x for x in d['layouts'] if x['id']=='LAYOUT_INSIDE_OF_TRUCK')
+          restaurant=next(x for x in d['layouts'] if x['id']=='LAYOUT_CELADON_CITY_RESTAURANT')
+          for key in ('width','height','primary_tileset','secondary_tileset'):
+              diner[key]=restaurant[key]
+          for key in ('border_filepath','blockdata_filepath'):
+              shutil.copyfile(restaurant[key],diner[key])
+          save(p,d)
+          p='data/maps/InsideOfTruck/map.json'
+          d=load(p)
+          template=d['object_events'][0]
+          source=load('data/maps/CeladonCity_Restaurant_Frlg/map.json')
+          scripts=['Colosseum_Outskirt_Keeper','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','InsideOfTruck_EventScript_MovingBox']
+          d['object_events']=[dict(obj,local_id='LOCALID_DINER_'+str(i),script=scripts[i]) for i,obj in enumerate(source['object_events'])]
+          d['warp_events']=[dict(obj,dest_map='MAP_DYNAMIC',dest_warp_id='WARP_ID_DYNAMIC') for obj in source['warp_events']]
+          d['coord_events']=[]
+          d['bg_events']=[]
+          save(p,d)
+          p=Path('data/maps/InsideOfTruck/scripts.inc')
+          s=p.read_text()
+          s='\n'.join(line for line in s.split('\n') if not line.strip().startswith('setmetatile '))
+          p.write_text(s)
+          p=Path('data/maps/SnagemEscape/map.json')
+          d=load(p)
+          guard=d['object_events'][0]
+          guard.update(graphics_id='OBJ_EVENT_GFX_MAGMA_MEMBER_M',x=8,y=5)
+          d['object_events'].append(dict(guard,local_id='LOCALID_SNAGEM_PURSUER',x=9,y=5))
+          d['object_events'].append(dict(guard,local_id='LOCALID_SNAGEM_BIKE',graphics_id='OBJ_EVENT_GFX_BRENDAN_MACH_BIKE',x=8,y=12))
+          save(p,d)
+          p=Path('data/maps/SnagemEscape/scripts.inc')
+          s=p.read_text().replace('warp MAP_INSIDE_OF_TRUCK, 5, 2','warp MAP_INSIDE_OF_TRUCK, 6, 8')
+          s=s.replace('applymovement OBJ_EVENT_ID_PLAYER, SnagemEscape_Run','applymovement LOCALID_SNAGEM_GUARD, SnagemEscape_Chase\n\tapplymovement LOCALID_SNAGEM_PURSUER, SnagemEscape_Chase\n\tapplymovement OBJ_EVENT_ID_PLAYER, SnagemEscape_Run')
+          s=s.replace('waitmovement 0\n\tfadescreen FADE_TO_BLACK','waitmovement 0\n\tplayse SE_M_EXPLOSION\n\tdelay 15\n\tplayse SE_M_EXPLOSION\n\tmsgbox SnagemEscape_BikeText, MSGBOX_DEFAULT\n\tfadescreen FADE_TO_BLACK')
+          s+='\nSnagemEscape_Chase:\n\twalk_fast_down\n\twalk_fast_down\n\twalk_fast_down\n\tstep_end\nSnagemEscape_BikeText:\n\t.string "Quick! To the bike!$"\n'
+          p.write_text(s)
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
