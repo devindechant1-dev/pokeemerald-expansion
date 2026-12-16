@@ -474,7 +474,7 @@ jobs:
           template=d['object_events'][0]
           source=load('data/maps/CeladonCity_Restaurant_Frlg/map.json')
           scripts=['Colosseum_Outskirt_Keeper','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','InsideOfTruck_EventScript_MovingBox']
-          d['object_events']=[dict(obj,local_id='LOCALID_DINER_'+str(i),script=scripts[i]) for i,obj in enumerate(source['object_events'])]
+          d['object_events']=[dict(obj,local_id=(['LOCALID_TRUCK_BOX_TOP','LOCALID_TRUCK_BOX_BOTTOM_L','LOCALID_TRUCK_BOX_BOTTOM_R'][i] if i<3 else 'LOCALID_DINER_'+str(i)),script=scripts[i]) for i,obj in enumerate(source['object_events'])]
           d['warp_events']=[dict(obj,dest_map='MAP_DYNAMIC',dest_warp_id='WARP_ID_DYNAMIC') for obj in source['warp_events']]
           d['coord_events']=[]
           d['bg_events']=[]
