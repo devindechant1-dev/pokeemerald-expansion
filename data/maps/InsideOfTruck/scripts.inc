@@ -35,13 +35,9 @@ Colosseum_Outskirt_Text_Partners:
 	.string "Your partners are counting on you!$"
 
 Colosseum_Outskirt_Text_Prologue:
-	.string "ORRE REGION...\\p"
-	.string "Beyond the cities lies a desert\\n"
-	.string "where few wild POKéMON roam.\\p"
-	.string "Once a member of TEAM SNAGEM,\\n"
-	.string "you have left your old life behind.\\p"
-	.string "With two loyal partners, you\\n"
-	.string "seek refuge at a roadside stop.$"
+	.string "The desert stretches endlessly.\p"
+	.string "Behind you, TEAM SNAGEM is\n"
+	.string "searching for its stolen machine.$"
 
 Colosseum_Outskirt_Text_Welcome:
 	.string "OUTSKIRT STAND\p"
@@ -103,8 +99,8 @@ Colosseum_Outskirt_Traveler::
 
 Colosseum_Outskirt_Text_Keeper:
 	.string "Welcome to the OUTSKIRT STAND!\p"
-	.string "Not much out here but sand and\n"
-	.string "crossing the desert.\\p"\n\t.string "Rest here before heading east.\\n"\n\t.string "WILLIE is outside looking for a battle.$"
+	.string "Rest here before heading east.\n"
+	.string "WILLIE is outside.$"
 
 Colosseum_Outskirt_Text_Traveler:
 	.string "Heading toward PHENAC CITY?\p"
