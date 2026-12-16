@@ -20,8 +20,16 @@ Colosseum_Outskirt_OnFrame:
 Colosseum_Outskirt_Welcome::
 	lockall
 	msgbox Colosseum_Outskirt_Text_Welcome, MSGBOX_DEFAULT
+	givemon SPECIES_UMBREON, 26
+	givemon SPECIES_ESPEON, 25
+	additem ITEM_POKE_BALL, 5
+	msgbox Colosseum_Outskirt_Text_Partners, MSGBOX_DEFAULT
 	goto InsideOfTruck_EventScript_SetIntroFlags
 	end
+
+Colosseum_Outskirt_Text_Partners:
+	.string "UMBREON and ESPEON are ready.\n"
+	.string "Your partners are counting on you!$"
 
 Colosseum_Outskirt_Text_Welcome:
 	.string "OUTSKIRT STAND\p"
