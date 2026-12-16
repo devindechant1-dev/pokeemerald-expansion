@@ -1508,6 +1508,22 @@ void BattleSetup_StartTrainerBattle(void)
         gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
     }
 
+    // Colosseum prototype: prefer doubles for ordinary trainers with two usable partners.
+    if (gBattleTypeFlags == BATTLE_TYPE_TRAINER
+        && GetTrainerPartySizeFromId(TRAINER_BATTLE_PARAM.opponentA) >= 2)
+    {
+        u32 usable = 0;
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES)
+                && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG)
+                && GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HP))
+                usable++;
+        }
+        if (usable >= 2)
+            gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    }
+
     sNoOfPossibleTrainerRetScripts = gNoOfApproachingTrainers;
     gNoOfApproachingTrainers = 0;
     sShouldCheckTrainerBScript = FALSE;
