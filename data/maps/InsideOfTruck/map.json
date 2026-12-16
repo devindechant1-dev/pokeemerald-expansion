@@ -2,7 +2,7 @@
   "id": "MAP_INSIDE_OF_TRUCK",
   "name": "InsideOfTruck",
   "layout": "LAYOUT_INSIDE_OF_TRUCK",
-  "music": "MUS_NONE",
+  "music": "MUS_DESERT",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_INSIDE_OF_TRUCK",
   "requires_flash": false,
@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_TRUCK_BOX_TOP",
-      "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
+      "graphics_id": "OBJ_EVENT_GFX_MART_EMPLOYEE",
       "x": 0,
       "y": 0,
       "elevation": 8,
@@ -26,21 +26,21 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "InsideOfTruck_EventScript_MovingBox",
+      "script": "Colosseum_Outskirt_Keeper",
       "flag": "0"
     },
     {
       "local_id": "LOCALID_TRUCK_BOX_BOTTOM_L",
-      "graphics_id": "OBJ_EVENT_GFX_MOVING_BOX",
+      "graphics_id": "OBJ_EVENT_GFX_MANIAC",
       "x": 0,
       "y": 3,
       "elevation": 8,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "InsideOfTruck_EventScript_MovingBox",
+      "script": "Colosseum_Outskirt_Traveler",
       "flag": "0"
     },
     {
