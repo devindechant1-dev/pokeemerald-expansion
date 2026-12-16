@@ -1095,7 +1095,10 @@ static void Task_HandleMainMenuAPressed(u8 taskId)
                 gTasks[taskId].func = Task_NewGameBirchSpeech_Init;
             // Orre begins directly with Wes's escape; no professor sequence.
             gSaveBlock2Ptr->playerGender = MALE;
-            StringCopy(gSaveBlock2Ptr->playerName, (const u8 *)_("WES"));
+            {
+                static const u8 sOrrePlayerName[] = _("WES");
+                StringCopy(gSaveBlock2Ptr->playerName, sOrrePlayerName);
+            }
             FreeAllWindowBuffers();
             DestroyTask(taskId);
             SetMainCallback2(CB2_NewGame);
