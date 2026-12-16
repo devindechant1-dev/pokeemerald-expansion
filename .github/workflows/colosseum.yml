@@ -601,6 +601,40 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Add Willie dialogue and challenge choice
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('data/maps/OutskirtStandExterior/scripts.inc')
+          s=p.read_text()
+          s=s.replace('msgbox OutskirtStandExterior_Assess, MSGBOX_DEFAULT\n\treleaseall\n\tgoto OutskirtStandExterior_Depart','msgbox OutskirtStandExterior_Assess, MSGBOX_DEFAULT\n\tgoto OutskirtStandExterior_Ask')
+          s=re.sub(r'OutskirtStandExterior_Call:\n(?:\t.string[^\n]*\n?)+',lambda m:'OutskirtStandExterior_Call:\n\t.string "Yo! Wait! Wait up!$"\n',s)
+          s=re.sub(r'OutskirtStandExterior_Assess:\n(?:\t.string[^\n]*\n?)+',lambda m:'OutskirtStandExterior_Assess:\n\t.string "Hey, my name\\\'s WILLIE. After I got\\n"\n\t.string "a good look at you, well, I got\\l"\n\t.string "this urge to battle you.\\p"\n\t.string "It\\\'s like I\\\'m compelled to. Any way\\n"\n\t.string "I look at it, it\\\'s obvious that\\l"\n\t.string "you\\\'re no ordinary Joe.$"\n',s)
+          s=s.replace('I am WILLIE! How about a battle?','Let us battle!').replace('You two are really strong!','Tch... Wiped out.\\nI still need seasoning.')
+          s+="""
+          OutskirtStandExterior_Ask::
+              msgbox OutskirtStandExterior_Question, MSGBOX_YESNO
+              goto_if_eq VAR_RESULT, YES, OutskirtStandExterior_Arena
+              goto OutskirtStandExterior_Ask
+          OutskirtStandExterior_Arena::
+              applymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_ArenaWalk
+              waitmovement 0
+              applymovement OBJ_EVENT_ID_PLAYER, OutskirtStandExterior_ArenaWalk
+              waitmovement 0
+              releaseall
+              goto OutskirtStandExterior_Depart
+          OutskirtStandExterior_ArenaWalk:
+              walk_right
+              walk_right
+              step_end
+          OutskirtStandExterior_Question:
+              .string "So what do you say? Let's you and\\n"
+              .string "me have a quick battle!$"
+          """.replace('    ','\t')
+          p.write_text(s.replace("\\'","'"))
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
