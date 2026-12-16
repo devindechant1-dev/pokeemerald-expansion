@@ -162,6 +162,50 @@ jobs:
               im.save(p,bits=4)
           PY
 
+      - name: Generate Phenac City and opening story chapter
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          def load(p): return json.loads(Path(p).read_text())
+          def save(p,d): Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          name='PhenacCity'
+          folder=Path('data/maps')/name
+          folder.mkdir(exist_ok=True)
+          layoutdir=Path('data/layouts')/name
+          layoutdir.mkdir(exist_ok=True)
+          w,h=28,24
+          # Prototype plaza using known walkable General grass and desert sand.
+          tiles=[0x0471 if x in (0,w-1) or y in (0,h-1) else 0x3001 if (x<5 or x>22) else 0x3251 for y in range(h) for x in range(w)]
+          (layoutdir/'map.bin').write_bytes(struct.pack('<%dH'%(w*h),*tiles))
+          (layoutdir/'border.bin').write_bytes(struct.pack('<4H',*[0x0471]*4))
+          p='data/layouts/layouts.json'
+          d=load(p)
+          base=next(x for x in d['layouts'] if x['id']=='LAYOUT_ROUTE111').copy()
+          base.update(id='LAYOUT_PHENAC_CITY',name=name+'_Layout',width=w,height=h,border_filepath=str(layoutdir/'border.bin'),blockdata_filepath=str(layoutdir/'map.bin'))
+          d['layouts'].append(base)
+          save(p,d)
+          p='data/maps/map_groups.json'
+          d=load(p)
+          d['gMapGroup_SpecialArea'].append(name)
+          save(p,d)
+          exterior=load('data/maps/OutskirtStandExterior/map.json')
+          npc=exterior['object_events'][0].copy()
+          npc.update(local_id='LOCALID_PHENAC_RUI',graphics_id='OBJ_EVENT_GFX_GIRL_2',x=14,y=9,script='PhenacCity_Rui')
+          guard=npc.copy()
+          guard.update(local_id='LOCALID_PHENAC_THUG',graphics_id='OBJ_EVENT_GFX_MANIAC',x=14,y=12,script='PhenacCity_Thug')
+          city=exterior.copy()
+          city.update(id='MAP_PHENAC_CITY',name=name,layout='LAYOUT_PHENAC_CITY',map_type='MAP_TYPE_CITY',music='MUS_SOOTOPOLIS',object_events=[npc,guard])
+          save(folder/'map.json',city)
+          (folder/'scripts.inc').write_text('PhenacCity_MapScripts::\n\t.byte 0\n\nPhenacCity_Thug::\n\tlock\n\tfaceplayer\n\ttrainerbattle_single TRAINER_COLOSSEUM_FOLLY, PhenacCity_Threat, PhenacCity_Loss\n\tmsgbox PhenacCity_Leave, MSGBOX_DEFAULT\n\trelease\n\tend\n\nPhenacCity_Rui::\n\tlock\n\tfaceplayer\n\tchecktrainerflag TRAINER_COLOSSEUM_FOLLY\n\tgoto_if_eq VAR_RESULT, TRUE, PhenacCity_Rescued\n\tmsgbox PhenacCity_Help, MSGBOX_DEFAULT\n\trelease\n\tend\n\nPhenacCity_Rescued::\n\tmsgbox PhenacCity_Thanks, MSGBOX_DEFAULT\n\tspecial HealPlayerParty\n\trelease\n\tend\n\nPhenacCity_Threat:\n\t.string "Mind your own business!$"\nPhenacCity_Loss:\n\t.string "How did you beat me?$"\nPhenacCity_Leave:\n\t.string "Fine! I give up!$"\nPhenacCity_Help:\n\t.string "Please help me!$"\nPhenacCity_Thanks:\n\t.string "Thank you! My name is RUI.\\pI can sense strange POKeMON.\\nSomething is wrong in ORRE.$"\n')
+          p=Path('data/maps/OutskirtStandExterior/scripts.inc')
+          p.write_text('OutskirtStandExterior_MapScripts::\n\t.byte 0\n\nOutskirtStandExterior_Depart::\n\tlock\n\tfaceplayer\n\ttrainerbattle_single TRAINER_COLOSSEUM_WILLIE, OutskirtStandExterior_Challenge, OutskirtStandExterior_Defeat\n\tspecial HealPlayerParty\n\tmsgbox OutskirtStandExterior_Text, MSGBOX_DEFAULT\n\twarp MAP_PHENAC_CITY, 14, 19\n\twaitstate\n\trelease\n\tend\n\nOutskirtStandExterior_Challenge:\n\t.string "I am WILLIE! How about a battle?$"\nOutskirtStandExterior_Defeat:\n\t.string "You two are really strong!$"\nOutskirtStandExterior_Text:\n\t.string "Head to PHENAC CITY.\\nGood luck out there!$"\n')
+          p=Path('data/event_scripts.s')
+          with p.open('a') as f: f.write('\n\t.include "data/maps/PhenacCity/scripts.inc"\n')
+          p=Path('src/data/trainers.party')
+          with p.open('a') as f: f.write('\n=== TRAINER_COLOSSEUM_WILLIE ===\nName: WILLIE\nClass: Triathlete\nPic: Cycling Triathlete M\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nZigzagoon\nLevel: 24\n\nZigzagoon\nLevel: 24\n\n=== TRAINER_COLOSSEUM_FOLLY ===\nName: FOLLY\nClass: Youngster\nPic: Youngster\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nWhismur\nLevel: 25\n\nWhismur\nLevel: 25\n')
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
