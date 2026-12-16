@@ -129,6 +129,39 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Generate Wes-inspired walking and running sprites
+        run: |
+          sudo apt-get install -y --no-install-recommends python3-pil
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          root=Path('graphics/object_events/pics/people/brendan')
+          pal=Path('graphics/object_events/palettes/brendan.pal').read_text().splitlines()[3:]
+          palette=[int(v) for line in pal for v in line.split()]
+          for name in ('walking','running'):
+              p=root/(name+'.png')
+              im=Image.open(p)
+              assert im.mode=='P' and im.size==(144,32)
+              # Preserve the original nine poses and foot placement.
+              # Add silver hair highlights and lengthen the blue coat.
+              for frame in range(9):
+                  ox=frame*16
+                  for y in range(4,13):
+                      for x in range(1,15):
+                          c=im.getpixel((ox+x,y))
+                          if c in (9,14):
+                              im.putpixel((ox+x,y),14 if (x+y)%4 else 9)
+                  for x in range(3,13):
+                      for y in range(21,27):
+                          above=im.getpixel((ox+x,y-1))
+                          here=im.getpixel((ox+x,y))
+                          if above in (5,6,7,12,13) and here==0:
+                              if x<7 or x>9:
+                                  im.putpixel((ox+x,y),6 if x<8 else 7)
+              im.putpalette(palette+[0]*(768-len(palette)))
+              im.save(p,bits=4)
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
