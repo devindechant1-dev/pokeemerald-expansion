@@ -72,3 +72,21 @@ InsideOfTruck_Text_BoxPrintedWithMonLogo:
 	.string "Water, food and spare parts for\n"
 	.string "the long road ahead.$"
 
+
+Colosseum_Outskirt_Keeper::
+	msgbox Colosseum_Outskirt_Text_Keeper, MSGBOX_NPC
+	end
+
+Colosseum_Outskirt_Traveler::
+	msgbox Colosseum_Outskirt_Text_Traveler, MSGBOX_NPC
+	end
+
+Colosseum_Outskirt_Text_Keeper:
+	.string "Welcome to the OUTSKIRT STAND!\p"
+	.string "Not much out here but sand and\n"
+	.string "the occasional traveler.$"
+
+Colosseum_Outskirt_Text_Traveler:
+	.string "Heading toward PHENAC CITY?\p"
+	.string "Keep your POKéMON close.\n"
+	.string "The roads can be dangerous.$"
