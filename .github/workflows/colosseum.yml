@@ -463,7 +463,7 @@ jobs:
           p='data/layouts/layouts.json'
           d=load(p)
           diner=next(x for x in d['layouts'] if x['id']=='LAYOUT_INSIDE_OF_TRUCK')
-          restaurant=next(x for x in d['layouts'] if x['id']=='LAYOUT_CELADON_CITY_RESTAURANT')
+          restaurant=next(x for x in d['layouts'] if x['id']=='LAYOUT_SLATEPORT_CITY_POKEMON_FAN_CLUB')
           for key in ('width','height','primary_tileset','secondary_tileset'):
               diner[key]=restaurant[key]
           for key in ('border_filepath','blockdata_filepath'):
@@ -472,9 +472,9 @@ jobs:
           p='data/maps/InsideOfTruck/map.json'
           d=load(p)
           template=d['object_events'][0]
-          source=load('data/maps/CeladonCity_Restaurant_Frlg/map.json')
+          source=load('data/maps/SlateportCity_PokemonFanClub/map.json')
           scripts=['Colosseum_Outskirt_Keeper','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','Colosseum_Outskirt_Traveler','InsideOfTruck_EventScript_MovingBox']
-          d['object_events']=[dict(obj,local_id=(['LOCALID_TRUCK_BOX_TOP','LOCALID_TRUCK_BOX_BOTTOM_L','LOCALID_TRUCK_BOX_BOTTOM_R'][i] if i<3 else 'LOCALID_DINER_'+str(i)),script=scripts[i]) for i,obj in enumerate(source['object_events'])]
+          d['object_events']=[dict(obj,local_id=(['LOCALID_TRUCK_BOX_TOP','LOCALID_TRUCK_BOX_BOTTOM_L','LOCALID_TRUCK_BOX_BOTTOM_R'][i] if i<3 else 'LOCALID_DINER_'+str(i)),script=scripts[i]) for i,obj in enumerate(source['object_events'][:5])]
           d['warp_events']=[dict(obj,dest_map='MAP_DYNAMIC',dest_warp_id='WARP_ID_DYNAMIC') for obj in source['warp_events']]
           d['coord_events']=[]
           d['bg_events']=[]
@@ -491,7 +491,7 @@ jobs:
           d['object_events'].append(dict(guard,local_id='LOCALID_SNAGEM_BIKE',graphics_id='OBJ_EVENT_GFX_BRENDAN_MACH_BIKE',x=8,y=12))
           save(p,d)
           p=Path('data/maps/SnagemEscape/scripts.inc')
-          s=p.read_text().replace('warp MAP_INSIDE_OF_TRUCK, 5, 2','warp MAP_INSIDE_OF_TRUCK, 6, 8')
+          s=p.read_text().replace('warp MAP_INSIDE_OF_TRUCK, 5, 2','warp MAP_INSIDE_OF_TRUCK, 6, 9')
           s=s.replace('applymovement OBJ_EVENT_ID_PLAYER, SnagemEscape_Run','applymovement LOCALID_SNAGEM_GUARD, SnagemEscape_Chase\n\tapplymovement LOCALID_SNAGEM_PURSUER, SnagemEscape_Chase\n\tapplymovement OBJ_EVENT_ID_PLAYER, SnagemEscape_Run')
           s=s.replace('waitmovement 0\n\tfadescreen FADE_TO_BLACK','waitmovement 0\n\tplayse SE_M_EXPLOSION\n\tdelay 15\n\tplayse SE_M_EXPLOSION\n\tmsgbox SnagemEscape_BikeText, MSGBOX_DEFAULT\n\tfadescreen FADE_TO_BLACK')
           s+='\nSnagemEscape_Chase:\n\twalk_fast_down\n\twalk_fast_down\n\twalk_fast_down\n\tstep_end\nSnagemEscape_BikeText:\n\t.string "Quick! To the bike!$"\n'
