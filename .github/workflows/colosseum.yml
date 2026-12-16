@@ -677,21 +677,17 @@ jobs:
               goto_if_eq VAR_RESULT, YES, OutskirtStandExterior_Arena
               goto OutskirtStandExterior_Ask
           OutskirtStandExterior_Arena::
-              applymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_ArenaWalk
-              waitmovement 0
-              applymovement OBJ_EVENT_ID_PLAYER, OutskirtStandExterior_ArenaWalk
-              waitmovement 0
-              releaseall
-              goto OutskirtStandExterior_Depart
+              goto OutskirtStandExterior_Battle
           OutskirtStandExterior_Depart::
-              lock
-              faceplayer
-              trainerbattle_single TRAINER_COLOSSEUM_WILLIE, OutskirtStandExterior_Challenge, OutskirtStandExterior_Defeat
+              lockall
+              goto OutskirtStandExterior_Ask
+          OutskirtStandExterior_Battle::
+              trainerbattle_no_intro TRAINER_COLOSSEUM_WILLIE, OutskirtStandExterior_Defeat
               special HealPlayerParty
               msgbox OutskirtStandExterior_Text, MSGBOX_DEFAULT
               warp MAP_PHENAC_CITY, 14, 19
               waitstate
-              release
+              releaseall
               end
           OutskirtStandExterior_Approach:
               walk_fast_down
