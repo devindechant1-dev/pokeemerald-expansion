@@ -45,6 +45,38 @@ jobs:
             tools/wav2agb/wav2agb
           key: tools-${{ runner.os }}-${{ hashFiles('tools/*/Makefile', 'tools/**/*.c', 'tools/**/*.cpp', 'tools/**/*.h') }}
 
+      - name: Generate expanded Outskirt Stand layout
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          p = Path('data/layouts/InsideOfTruck/map.bin')
+          old = struct.unpack('<25H', p.read_bytes())
+          rows = [list(old[i:i+5]) for i in range(0,25,5)]
+          # Extend the existing wall and floor strips, preserving their collision bits.
+          expanded = [row[:2] + [row[2]] * 7 + row[3:] for row in rows]
+          p.write_bytes(struct.pack('<55H', *(v for row in expanded for v in row)))
+          p = Path('data/layouts/layouts.json')
+          data = json.loads(p.read_text())
+          layout = next(x for x in data['layouts'] if x['id'] == 'LAYOUT_INSIDE_OF_TRUCK')
+          layout['width'] = 11
+          p.write_text(json.dumps(data, indent=2) + '\n')
+          p = Path('data/maps/InsideOfTruck/map.json')
+          data = json.loads(p.read_text())
+          for group in ('object_events','warp_events','coord_events','bg_events'):
+              for event in data[group]:
+                  if event['x'] >= 3:
+                      event['x'] += 6
+          data['object_events'][0]['x'] = 3
+          data['object_events'][1]['x'] = 7
+          data['object_events'][1]['y'] = 3
+          data['allow_running'] = True
+          p.write_text(json.dumps(data, indent=2) + '\n')
+          p = Path('data/maps/InsideOfTruck/scripts.inc')
+          s = p.read_text().replace('setmetatile 4,', 'setmetatile 10,')
+          p.write_text(s)
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
