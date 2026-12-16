@@ -585,6 +585,22 @@ jobs:
           p.write_bytes(struct.pack('<432H',*tiles))
           PY
 
+      - name: Stage Willie encounter outside the diner
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('data/maps/OutskirtStandExterior/map.json')
+          d=json.loads(p.read_text())
+          willie=d['object_events'][0]
+          willie.update(x=12,y=7,movement_type='MOVEMENT_TYPE_FACE_DOWN')
+          p.write_text(json.dumps(d,indent=2)+'\n')
+          p=Path('data/maps/OutskirtStandExterior/scripts.inc')
+          s=p.read_text()
+          s=s.replace('OutskirtStandExterior_MapScripts::\n\t.byte 0','OutskirtStandExterior_MapScripts::\n\tmap_script MAP_SCRIPT_ON_FRAME_TABLE, OutskirtStandExterior_OnFrame\n\t.byte 0\n\nOutskirtStandExterior_OnFrame:\n\tmap_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, OutskirtStandExterior_WillieScene\n\t.2byte 0\n\nOutskirtStandExterior_WillieScene::\n\tlockall\n\tsetvar VAR_LITTLEROOT_INTRO_STATE, 3\n\tapplymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_Approach\n\twaitmovement 0\n\tapplymovement OBJ_EVENT_ID_PLAYER, OutskirtStandExterior_Turn\n\twaitmovement 0\n\tmsgbox OutskirtStandExterior_Call, MSGBOX_DEFAULT\n\tapplymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_SizeUp\n\twaitmovement 0\n\tmsgbox OutskirtStandExterior_Assess, MSGBOX_DEFAULT\n\treleaseall\n\tgoto OutskirtStandExterior_Depart\n\nOutskirtStandExterior_Approach:\n\twalk_fast_down\n\twalk_fast_down\n\tstep_end\nOutskirtStandExterior_Turn:\n\tface_up\n\tstep_end\nOutskirtStandExterior_SizeUp:\n\tface_left\n\tdelay_16\n\tface_right\n\tdelay_16\n\tface_down\n\tstep_end\nOutskirtStandExterior_Call:\n\t.string "Hey! Wait up, stranger!$"\nOutskirtStandExterior_Assess:\n\t.string "Those two POKeMON look tough.\p"\n\t.string "You look like a real trainer!\n"\n\t.string "Let us see what you can do.$"')
+          p.write_text(s)
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
