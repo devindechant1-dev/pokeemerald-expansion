@@ -612,7 +612,7 @@ jobs:
           s=re.sub(r'OutskirtStandExterior_Call:\n(?:\t.string[^\n]*\n?)+',lambda m:'OutskirtStandExterior_Call:\n\t.string "Yo! Wait! Wait up!$"\n',s)
           s=re.sub(r'OutskirtStandExterior_Assess:\n(?:\t.string[^\n]*\n?)+',lambda m:'OutskirtStandExterior_Assess:\n\t.string "Hey, my name\\\'s WILLIE. After I got\\n"\n\t.string "a good look at you, well, I got\\l"\n\t.string "this urge to battle you.\\p"\n\t.string "It\\\'s like I\\\'m compelled to. Any way\\n"\n\t.string "I look at it, it\\\'s obvious that\\l"\n\t.string "you\\\'re no ordinary Joe.$"\n',s)
           s=s.replace('I am WILLIE! How about a battle?','Let us battle!').replace('You two are really strong!','Tch... Wiped out.\\nI still need seasoning.')
-          s+="""
+          s+=r"""
           OutskirtStandExterior_Ask::
               msgbox OutskirtStandExterior_Question, MSGBOX_YESNO
               goto_if_eq VAR_RESULT, YES, OutskirtStandExterior_Arena
@@ -633,6 +633,22 @@ jobs:
               .string "me have a quick battle!$"
           """.replace('    ','\t')
           p.write_text(s.replace("\\'","'"))
+          PY
+
+      - name: Validate generated event script strings
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for p in Path('data/maps').glob('*/scripts.inc'):
+              if p.parent.name not in ('OutskirtStandExterior','InsideOfTruck','PhenacCity','PyriteTown','SnagemEscape'):
+                  continue
+              s=p.read_text()
+              # Repair literal newlines accidentally embedded in assembler strings.
+              s=re.sub(r'(\.string\s+")([^"]*)(")',lambda m:m[1]+m[2].replace('\n',r'\n')+m[3],s)
+              # Ensure a label cannot be glued to a closing string quote.
+              s=re.sub(r'("\s*)(?=[A-Za-z_][A-Za-z_0-9]*::?\n)',lambda m:m[1].rstrip()+'\n',s)
+              p.write_text(s)
           PY
 
       - name: ROM (Emerald)
