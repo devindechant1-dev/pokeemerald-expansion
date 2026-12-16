@@ -19,6 +19,9 @@ Colosseum_Outskirt_OnFrame:
 
 Colosseum_Outskirt_Welcome::
 	lockall
+	fadescreen FADE_TO_BLACK
+	msgbox Colosseum_Outskirt_Text_Prologue, MSGBOX_DEFAULT
+	fadescreen FADE_FROM_BLACK
 	msgbox Colosseum_Outskirt_Text_Welcome, MSGBOX_DEFAULT
 	givemon SPECIES_UMBREON, 26
 	givemon SPECIES_ESPEON, 25
@@ -30,6 +33,15 @@ Colosseum_Outskirt_Welcome::
 Colosseum_Outskirt_Text_Partners:
 	.string "UMBREON and ESPEON are ready.\n"
 	.string "Your partners are counting on you!$"
+
+Colosseum_Outskirt_Text_Prologue:
+	.string "ORRE REGION...\\p"
+	.string "Beyond the cities lies a desert\\n"
+	.string "where few wild POKéMON roam.\\p"
+	.string "Once a member of TEAM SNAGEM,\\n"
+	.string "you have left your old life behind.\\p"
+	.string "With two loyal partners, you\\n"
+	.string "seek refuge at a roadside stop.$"
 
 Colosseum_Outskirt_Text_Welcome:
 	.string "OUTSKIRT STAND\p"
@@ -92,7 +104,7 @@ Colosseum_Outskirt_Traveler::
 Colosseum_Outskirt_Text_Keeper:
 	.string "Welcome to the OUTSKIRT STAND!\p"
 	.string "Not much out here but sand and\n"
-	.string "the occasional traveler.$"
+	.string "crossing the desert.\\p"\n\t.string "Rest here before heading east.\\n"\n\t.string "WILLIE is outside looking for a battle.$"
 
 Colosseum_Outskirt_Text_Traveler:
 	.string "Heading toward PHENAC CITY?\p"
