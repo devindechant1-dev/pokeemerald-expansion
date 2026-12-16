@@ -225,9 +225,6 @@ Route101_EventScript_BirchsBag::
 	setobjectxy LOCALID_PLAYER, 6, 13
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterLeft
 	waitmovement 0
-	givemon SPECIES_UMBREON, 26
-	givemon SPECIES_ESPEON, 25
-	additem ITEM_POKE_BALL, 5
 	setvar VAR_STARTER_MON, 0
 	fadescreen FADE_FROM_BLACK
 	applymovement LOCALID_ROUTE101_BIRCH, Route101_Movement_BirchApproachPlayer
