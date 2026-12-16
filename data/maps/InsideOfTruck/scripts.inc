@@ -1,5 +1,6 @@
 InsideOfTruck_MapScripts::
 	map_script MAP_SCRIPT_ON_LOAD, InsideOfTruck_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Colosseum_Outskirt_OnFrame
 	map_script MAP_SCRIPT_ON_RESUME, InsideOfTruck_OnResume
 	.byte 0
 
@@ -10,8 +11,23 @@ InsideOfTruck_OnLoad:
 	end
 
 InsideOfTruck_OnResume:
-	setstepcallback STEP_CB_TRUCK
 	end
+
+Colosseum_Outskirt_OnFrame:
+	map_script_2 VAR_LITTLEROOT_INTRO_STATE, 0, Colosseum_Outskirt_Welcome
+	.2byte 0
+
+Colosseum_Outskirt_Welcome::
+	lockall
+	msgbox Colosseum_Outskirt_Text_Welcome, MSGBOX_DEFAULT
+	goto InsideOfTruck_EventScript_SetIntroFlags
+	end
+
+Colosseum_Outskirt_Text_Welcome:
+	.string "OUTSKIRT STAND\p"
+	.string "A lonely stop in the desert.\n"
+	.string "Team Snagem is behind you now.\p"
+	.string "A new journey awaits.$"
 
 InsideOfTruck_EventScript_SetIntroFlags::
 	lockall
@@ -52,7 +68,7 @@ InsideOfTruck_EventScript_MovingBox::
 	end
 
 InsideOfTruck_Text_BoxPrintedWithMonLogo:
-	.string "The box is printed with a POKéMON logo.\p"
-	.string "It's a POKéMON brand moving and\n"
-	.string "delivery service.$"
+	.string "Supplies for travelers in the desert.\p"
+	.string "Water, food and spare parts for\n"
+	.string "the long road ahead.$"
 
