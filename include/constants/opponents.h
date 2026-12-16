@@ -864,7 +864,11 @@
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     855
+#define TRAINER_COLOSSEUM_WILLIE   855
+#define TRAINER_COLOSSEUM_FOLLY    856
+#define TRAINER_COLOSSEUM_PYRITE   857
+
+#define TRAINERS_COUNT_EMERALD     858
 #define MAX_TRAINERS_COUNT_EMERALD 864
 
 #if IS_FRLG
