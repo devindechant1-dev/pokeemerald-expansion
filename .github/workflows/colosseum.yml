@@ -651,6 +651,117 @@ jobs:
               p.write_text(s)
           PY
 
+      - name: Replace Willie script with clean assembly source
+        run: |
+          cat > data/maps/OutskirtStandExterior/scripts.inc <<'ASM'
+          OutskirtStandExterior_MapScripts::
+              map_script MAP_SCRIPT_ON_FRAME_TABLE, OutskirtStandExterior_OnFrame
+              .byte 0
+          OutskirtStandExterior_OnFrame:
+              map_script_2 VAR_LITTLEROOT_INTRO_STATE, 1, OutskirtStandExterior_WillieScene
+              .2byte 0
+          OutskirtStandExterior_WillieScene::
+              lockall
+              setvar VAR_LITTLEROOT_INTRO_STATE, 3
+              applymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_Approach
+              waitmovement 0
+              applymovement OBJ_EVENT_ID_PLAYER, OutskirtStandExterior_Turn
+              waitmovement 0
+              msgbox OutskirtStandExterior_Call, MSGBOX_DEFAULT
+              applymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_SizeUp
+              waitmovement 0
+              msgbox OutskirtStandExterior_Assess, MSGBOX_DEFAULT
+              goto OutskirtStandExterior_Ask
+          OutskirtStandExterior_Ask::
+              msgbox OutskirtStandExterior_Question, MSGBOX_YESNO
+              goto_if_eq VAR_RESULT, YES, OutskirtStandExterior_Arena
+              goto OutskirtStandExterior_Ask
+          OutskirtStandExterior_Arena::
+              applymovement LOCALID_OUTSKIRT_WILLIE, OutskirtStandExterior_ArenaWalk
+              waitmovement 0
+              applymovement OBJ_EVENT_ID_PLAYER, OutskirtStandExterior_ArenaWalk
+              waitmovement 0
+              releaseall
+              goto OutskirtStandExterior_Depart
+          OutskirtStandExterior_Depart::
+              lock
+              faceplayer
+              trainerbattle_single TRAINER_COLOSSEUM_WILLIE, OutskirtStandExterior_Challenge, OutskirtStandExterior_Defeat
+              special HealPlayerParty
+              msgbox OutskirtStandExterior_Text, MSGBOX_DEFAULT
+              warp MAP_PHENAC_CITY, 14, 19
+              waitstate
+              release
+              end
+          OutskirtStandExterior_Approach:
+              walk_fast_down
+              walk_fast_down
+              step_end
+          OutskirtStandExterior_Turn:
+              face_up
+              step_end
+          OutskirtStandExterior_SizeUp:
+              face_left
+              delay_16
+              face_right
+              delay_16
+              face_down
+              step_end
+          OutskirtStandExterior_ArenaWalk:
+              walk_right
+              walk_right
+              step_end
+          OutskirtStandExterior_Call:
+              .string "Yo! Wait! Wait up!$"
+          OutskirtStandExterior_Assess:
+              .string "Hey, my name's WILLIE. After I got\n"
+              .string "a good look at you, well, I got\l"
+              .string "this urge to battle you.\p"
+              .string "It's like I'm compelled to. Any way\n"
+              .string "I look at it, it's obvious that\l"
+              .string "you're no ordinary Joe.$"
+          OutskirtStandExterior_Question:
+              .string "So what do you say? Let's you and\n"
+              .string "me have a quick battle!$"
+          OutskirtStandExterior_Challenge:
+              .string "Let's battle!$"
+          OutskirtStandExterior_Defeat:
+              .string "Tch... Wiped out.\n"
+              .string "I still need seasoning.$"
+          OutskirtStandExterior_Text:
+              .string "Head to PHENAC CITY.\n"
+              .string "Good luck out there!$"
+          OutskirtStand_Mechanic::
+              msgbox OutskirtStand_MechanicText, MSGBOX_NPC
+              end
+          OutskirtStand_Heal::
+              lock
+              faceplayer
+              special HealPlayerParty
+              msgbox OutskirtStand_HealText, MSGBOX_DEFAULT
+              release
+              end
+          OutskirtStand_Rumor::
+              msgbox OutskirtStand_RumorText, MSGBOX_NPC
+              end
+          OutskirtStand_Sign::
+              msgbox OutskirtStand_SignText, MSGBOX_SIGN
+              end
+          OutskirtStand_MechanicText:
+              .string "The old railway is quiet now.\p"
+              .string "Most folks travel by motorbike.$"
+          OutskirtStand_HealText:
+              .string "Take a rest before the long road.\p"
+              .string "Your partners are feeling better!$"
+          OutskirtStand_RumorText:
+              .string "I heard TEAM SNAGEM lost something\n"
+              .string "important. They are furious!$"
+          OutskirtStand_SignText:
+              .string "OUTSKIRT STAND\p"
+              .string "Roadside rest and supplies.\n"
+              .string "Eastbound: PHENAC CITY.$"
+          ASM
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
