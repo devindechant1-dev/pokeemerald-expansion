@@ -206,6 +206,118 @@ jobs:
           with p.open('a') as f: f.write('\n=== TRAINER_COLOSSEUM_WILLIE ===\nName: WILLIE\nClass: Triathlete\nPic: Cycling Triathlete M\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nZigzagoon\nLevel: 24\n\nZigzagoon\nLevel: 24\n\n=== TRAINER_COLOSSEUM_FOLLY ===\nName: FOLLY\nClass: Youngster\nPic: Youngster\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nWhismur\nLevel: 25\n\nWhismur\nLevel: 25\n')
           PY
 
+      - name: Extend Orre story and add city services
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          def load(p): return json.loads(Path(p).read_text())
+          def save(p,d): Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          p=Path('data/maps/PhenacCity/map.json')
+          city=load(p)
+          template=city['object_events'][0]
+          def npc(id,gfx,x,y,script):
+              return dict(template,local_id=id,graphics_id=gfx,x=x,y=y,script=script)
+          city['object_events'] += [
+              npc('LOCALID_PHENAC_HEALER','OBJ_EVENT_GFX_MART_EMPLOYEE',7,10,'PhenacCity_Heal'),
+              npc('LOCALID_PHENAC_MAYOR','OBJ_EVENT_GFX_MANIAC',20,7,'PhenacCity_Mayor'),
+              npc('LOCALID_PHENAC_GUIDE','OBJ_EVENT_GFX_MAN_1',14,3,'PhenacCity_Travel')]
+          save(p,city)
+          p=Path('data/maps/PhenacCity/scripts.inc')
+          with p.open('a') as f: f.write("""
+          PhenacCity_Heal::
+              lock
+              faceplayer
+              special HealPlayerParty
+              msgbox PhenacCity_HealText, MSGBOX_DEFAULT
+              release
+              end
+          PhenacCity_Mayor::
+              msgbox PhenacCity_MayorText, MSGBOX_NPC
+              end
+          PhenacCity_Travel::
+              lock
+              faceplayer
+              checktrainerflag TRAINER_COLOSSEUM_FOLLY
+              goto_if_eq VAR_RESULT, TRUE, PhenacCity_GoPyrite
+              msgbox PhenacCity_WaitText, MSGBOX_DEFAULT
+              release
+              end
+          PhenacCity_GoPyrite::
+              msgbox PhenacCity_TravelText, MSGBOX_DEFAULT
+              warp MAP_PYRITE_TOWN, 12, 15
+              waitstate
+              release
+              end
+          PhenacCity_HealText:
+              .string "Your POKeMON are fully rested!$"
+          PhenacCity_MayorText:
+              .string "Strange POKeMON have been seen in\\nPYRITE TOWN. Please investigate.$"
+          PhenacCity_WaitText:
+              .string "Someone needs your help in town!$"
+          PhenacCity_TravelText:
+              .string "Next stop: PYRITE TOWN!$"
+          """.replace('    ','\t'))
+          name='PyriteTown'
+          folder=Path('data/maps')/name
+          folder.mkdir(exist_ok=True)
+          layoutdir=Path('data/layouts')/name
+          layoutdir.mkdir(exist_ok=True)
+          w,h=24,20
+          tiles=[0x0471 if x in (0,w-1) or y in (0,h-1) or (x in (4,19) and y in range(4,13)) else 0x3251 for y in range(h) for x in range(w)]
+          (layoutdir/'map.bin').write_bytes(struct.pack('<%dH'%(w*h),*tiles))
+          (layoutdir/'border.bin').write_bytes(struct.pack('<4H',*[0x0471]*4))
+          p='data/layouts/layouts.json'
+          d=load(p)
+          base=next(x for x in d['layouts'] if x['id']=='LAYOUT_ROUTE111').copy()
+          base.update(id='LAYOUT_PYRITE_TOWN',name=name+'_Layout',width=w,height=h,border_filepath=str(layoutdir/'border.bin'),blockdata_filepath=str(layoutdir/'map.bin'))
+          d['layouts'].append(base)
+          save(p,d)
+          p='data/maps/map_groups.json'
+          d=load(p)
+          d['gMapGroup_SpecialArea'].append(name)
+          save(p,d)
+          town=city.copy()
+          town.update(id='MAP_PYRITE_TOWN',name=name,layout='LAYOUT_PYRITE_TOWN',music='MUS_DESERT',object_events=[
+              npc('LOCALID_PYRITE_DUKING','OBJ_EVENT_GFX_MAN_1',12,7,'PyriteTown_Duking'),
+              npc('LOCALID_PYRITE_TRAINER','OBJ_EVENT_GFX_MANIAC',9,10,'PyriteTown_Trainer'),
+              npc('LOCALID_PYRITE_GUIDE','OBJ_EVENT_GFX_MART_EMPLOYEE',12,17,'PyriteTown_Return')])
+          save(folder/'map.json',town)
+          (folder/'scripts.inc').write_text("""
+          PyriteTown_MapScripts::
+              .byte 0
+          PyriteTown_Duking::
+              msgbox PyriteTown_DukingText, MSGBOX_NPC
+              end
+          PyriteTown_Trainer::
+              lock
+              faceplayer
+              trainerbattle_single TRAINER_COLOSSEUM_PYRITE, PyriteTown_Challenge, PyriteTown_Defeat
+              special HealPlayerParty
+              release
+              end
+          PyriteTown_Return::
+              lock
+              msgbox PyriteTown_ReturnText, MSGBOX_DEFAULT
+              warp MAP_PHENAC_CITY, 14, 19
+              waitstate
+              release
+              end
+          PyriteTown_DukingText:
+              .string "I am DUKING. Something is wrong\\nwith the COLOSSEUM in this town.$"
+          PyriteTown_Challenge:
+              .string "Welcome to DUEL SQUARE!$"
+          PyriteTown_Defeat:
+              .string "You are tougher than you look!$"
+          PyriteTown_ReturnText:
+              .string "Returning to PHENAC CITY.$"
+          """.replace('    ','\t'))
+          p=Path('data/event_scripts.s')
+          with p.open('a') as f: f.write('\n\t.include "data/maps/PyriteTown/scripts.inc"\n')
+          p=Path('src/data/trainers.party')
+          with p.open('a') as f: f.write('\n=== TRAINER_COLOSSEUM_PYRITE ===\nName: RIDER\nClass: Triathlete\nPic: Cycling Triathlete M\nGender: Male\nMusic: Male\nDouble Battle: Yes\nAI: Check Bad Move\n\nMakuhita\nLevel: 27\n\nMeditite\nLevel: 27\n')
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
