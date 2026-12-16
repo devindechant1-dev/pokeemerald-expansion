@@ -77,6 +77,58 @@ jobs:
           p.write_text(s)
           PY
 
+      - name: Generate Outskirt Stand desert exterior
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          def load(p): return json.loads(Path(p).read_text())
+          def save(p,d): Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          name='OutskirtStandExterior'
+          folder=Path('data/maps')/name
+          folder.mkdir(exist_ok=True)
+          layoutdir=Path('data/layouts')/name
+          layoutdir.mkdir(exist_ok=True)
+          w,h=24,18
+          # Reuse Route 111 desert sand and impassable rock metatiles.
+          sand=0x3251
+          rock=0x0471
+          tiles=[rock if x in (0,w-1) or y in (0,h-1) else sand for y in range(h) for x in range(w)]
+          for x,y in [(3,3),(4,3),(3,4),(19,4),(20,4),(20,5),(4,13),(5,13),(18,14),(19,14)]:
+              tiles[y*w+x]=rock
+          (layoutdir/'map.bin').write_bytes(struct.pack('<%dH'%(w*h),*tiles))
+          (layoutdir/'border.bin').write_bytes(struct.pack('<4H',*[rock]*4))
+          p='data/layouts/layouts.json'
+          d=load(p)
+          base=next(x for x in d['layouts'] if x['id']=='LAYOUT_ROUTE111').copy()
+          base.update(id='LAYOUT_OUTSKIRT_STAND_EXTERIOR',name=name+'_Layout',width=w,height=h,border_filepath=str(layoutdir/'border.bin'),blockdata_filepath=str(layoutdir/'map.bin'))
+          d['layouts'].append(base)
+          save(p,d)
+          p='data/maps/map_groups.json'
+          d=load(p)
+          d['gMapGroup_SpecialArea'].append(name)
+          save(p,d)
+          p='data/maps/InsideOfTruck/map.json'
+          interior=load(p)
+          npc=interior['object_events'][1].copy()
+          npc.pop('local_id',None)
+          npc.update(x=12,y=8,elevation=3,script='OutskirtStandExterior_Depart',movement_type='MOVEMENT_TYPE_FACE_DOWN')
+          exterior=load('data/maps/Route111/map.json')
+          exterior.update(id='MAP_OUTSKIRT_STAND_EXTERIOR',name=name,layout='LAYOUT_OUTSKIRT_STAND_EXTERIOR',music='MUS_DESERT',connections=None,show_map_name=False,object_events=[npc],warp_events=[],coord_events=[],bg_events=[])
+          save(folder/'map.json',exterior)
+          (folder/'scripts.inc').write_text('OutskirtStandExterior_MapScripts::\n\t.byte 0\n\nOutskirtStandExterior_Depart::\n\tlock\n\tfaceplayer\n\tmsgbox OutskirtStandExterior_Text, MSGBOX_DEFAULT\n\tcheckplayergender\n\tgoto_if_eq VAR_RESULT, MALE, OutskirtStandExterior_Male\n\twarp MAP_LITTLEROOT_TOWN, 12, 10\n\twaitstate\n\trelease\n\tend\n\nOutskirtStandExterior_Male::\n\twarp MAP_LITTLEROOT_TOWN, 3, 10\n\twaitstate\n\trelease\n\tend\n\nOutskirtStandExterior_Text:\n\t.string "Ready to hit the road?$"\n')
+          p=Path('data/event_scripts.s')
+          s=p.read_text()
+          anchor='\t.include "data/maps/InsideOfTruck/scripts.inc"'
+          assert anchor in s
+          p.write_text(s.replace(anchor,anchor+'\n\t.include "data/maps/OutskirtStandExterior/scripts.inc"'))
+          p=Path('data/maps/InsideOfTruck/scripts.inc')
+          s=p.read_text()
+          for coords in ('3, 10','12, 10'):
+              s=s.replace('setdynamicwarp MAP_LITTLEROOT_TOWN, '+coords,'setdynamicwarp MAP_OUTSKIRT_STAND_EXTERIOR, 12, 10')
+          p.write_text(s)
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
