@@ -368,6 +368,91 @@ jobs:
           p.write_bytes(struct.pack('<432H',*tiles))
           PY
 
+      - name: Generate Snagem escape scene and roadside layout
+        run: |
+          python3 - <<'PY'
+          import json, struct
+          from pathlib import Path
+          from PIL import Image, ImageDraw
+          def load(p): return json.loads(Path(p).read_text())
+          def save(p,d): Path(p).write_text(json.dumps(d,indent=2)+'\n')
+          name='SnagemEscape'
+          folder=Path('data/maps')/name
+          folder.mkdir(exist_ok=True)
+          ld=Path('data/layouts')/name
+          ld.mkdir(exist_ok=True)
+          w,h=18,14
+          tiles=[0x0471 if x in (0,w-1) or y in (0,h-1) or (y==3 and x not in (8,9)) else 0x3251 for y in range(h) for x in range(w)]
+          (ld/'map.bin').write_bytes(struct.pack('<%dH'%(w*h),*tiles))
+          (ld/'border.bin').write_bytes(struct.pack('<4H',*[0x0471]*4))
+          p='data/layouts/layouts.json'
+          d=load(p)
+          base=next(x for x in d['layouts'] if x['id']=='LAYOUT_ROUTE111').copy()
+          base.update(id='LAYOUT_SNAGEM_ESCAPE',name=name+'_Layout',width=w,height=h,border_filepath=str(ld/'border.bin'),blockdata_filepath=str(ld/'map.bin'))
+          d['layouts'].append(base)
+          save(p,d)
+          p='data/maps/map_groups.json'
+          d=load(p)
+          d['gMapGroup_SpecialArea'].append(name)
+          save(p,d)
+          exterior=load('data/maps/OutskirtStandExterior/map.json')
+          guard=dict(exterior['object_events'][0],local_id='LOCALID_SNAGEM_GUARD',x=8,y=5,script='SnagemEscape_Guard')
+          exterior.update(id='MAP_SNAGEM_ESCAPE',name=name,layout='LAYOUT_SNAGEM_ESCAPE',object_events=[guard],bg_events=[],coord_events=[],warp_events=[])
+          save(folder/'map.json',exterior)
+          (folder/'scripts.inc').write_text(r'''
+          SnagemEscape_MapScripts::
+              map_script MAP_SCRIPT_ON_FRAME_TABLE, SnagemEscape_OnFrame
+              .byte 0
+          SnagemEscape_OnFrame:
+              map_script_2 VAR_LITTLEROOT_INTRO_STATE, 0, SnagemEscape_Scene
+              .2byte 0
+          SnagemEscape_Scene::
+              lockall
+              msgbox SnagemEscape_Alarm, MSGBOX_DEFAULT
+              playse SE_M_EXPLOSION
+              delay 40
+              fadescreen FADE_TO_BLACK
+              delay 30
+              fadescreen FADE_FROM_BLACK
+              msgbox SnagemEscape_Stolen, MSGBOX_DEFAULT
+              applymovement OBJ_EVENT_ID_PLAYER, SnagemEscape_Run
+              waitmovement 0
+              fadescreen FADE_TO_BLACK
+              warp MAP_INSIDE_OF_TRUCK, 5, 2
+              waitstate
+              releaseall
+              end
+          SnagemEscape_Run:
+              walk_fast_down
+              walk_fast_down
+              walk_fast_down
+              step_end
+          SnagemEscape_Guard::
+              msgbox SnagemEscape_Alarm, MSGBOX_NPC
+              end
+          SnagemEscape_Alarm:
+              .string "ALARM! The SNAG MACHINE is gone!\p"
+              .string "Stop that traitor!$"
+          SnagemEscape_Stolen:
+              .string "The hideout is in chaos.\p"
+              .string "WES escapes into the desert with\n"
+              .string "the stolen SNAG MACHINE.$"
+          '''.replace('    ','\t'))
+          p=Path('data/event_scripts.s')
+          with p.open('a') as f: f.write('\n\t.include "data/maps/SnagemEscape/scripts.inc"\n')
+          p=Path('src/new_game.c')
+          s=p.read_text()
+          s=s.replace('MAP_GROUP(MAP_INSIDE_OF_TRUCK), MAP_NUM(MAP_INSIDE_OF_TRUCK), WARP_ID_NONE, -1, -1','MAP_GROUP(MAP_SNAGEM_ESCAPE), MAP_NUM(MAP_SNAGEM_ESCAPE), WARP_ID_NONE, 8, 8')
+          p.write_text(s)
+          # Roadside terrain uses existing metatiles until a dedicated tileset is registered.
+          p=Path('data/layouts/OutskirtStandExterior/map.bin')
+          tiles=list(struct.unpack('<432H',p.read_bytes()))
+          for y in (2,3):
+              for x in range(5,19):
+                  tiles[y*24+x]=0x0471
+          p.write_bytes(struct.pack('<432H',*tiles))
+          PY
+
       - name: ROM (Emerald)
         env:
           GAME_VERSION: EMERALD
