@@ -12,6 +12,7 @@ FortreeCity_OnResume:
 	end
 
 FortreeCity_EventScript_Man::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FortreeCity_ExpandedUnova_Start
 	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
 	end
 
@@ -222,3 +223,47 @@ FortreeCity_ExpandedSinnoh_SHAYMINText:
 FortreeCity_ExpandedSinnoh_MESPRITText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge MESPRIT?$"
+
+FortreeCity_ExpandedUnova_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_TORNADUS
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedUnova_TORNADUS
+	getcaughtmon SPECIES_THUNDURUS
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedUnova_THUNDURUS
+	getcaughtmon SPECIES_LANDORUS
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedUnova_LANDORUS
+	msgbox FortreeCity_ExpandedUnova_DoneText, MSGBOX_DEFAULT
+	goto FortreeCity_ExpandedUnova_End
+FortreeCity_ExpandedUnova_TORNADUS::
+	msgbox FortreeCity_ExpandedUnova_TORNADUSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedUnova_End
+	setwildbattle SPECIES_TORNADUS, 60
+	dowildbattle
+	goto FortreeCity_ExpandedUnova_End
+FortreeCity_ExpandedUnova_THUNDURUS::
+	msgbox FortreeCity_ExpandedUnova_THUNDURUSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedUnova_End
+	setwildbattle SPECIES_THUNDURUS, 60
+	dowildbattle
+	goto FortreeCity_ExpandedUnova_End
+FortreeCity_ExpandedUnova_LANDORUS::
+	msgbox FortreeCity_ExpandedUnova_LANDORUSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedUnova_End
+	setwildbattle SPECIES_LANDORUS, 60
+	dowildbattle
+	goto FortreeCity_ExpandedUnova_End
+FortreeCity_ExpandedUnova_End::
+	release
+	end
+FortreeCity_ExpandedUnova_DoneText:
+	.string "The rare POKéMON have been found.$"
+FortreeCity_ExpandedUnova_TORNADUSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TORNADUS?$"
+FortreeCity_ExpandedUnova_THUNDURUSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge THUNDURUS?$"
+FortreeCity_ExpandedUnova_LANDORUSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge LANDORUS?$"
