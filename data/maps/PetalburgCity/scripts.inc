@@ -226,6 +226,7 @@ PetalburgCity_EventScript_CitySign::
 	end
 
 PetalburgCity_EventScript_Gentleman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PetalburgCity_ExpandedPaldea_Gentleman_Start
 	msgbox PetalburgCity_Text_FullPartyExplanation, MSGBOX_NPC
 	end
 
@@ -758,3 +759,74 @@ PetalburgCity_Text_ImLookingForTalentedTrainers:
 	.string "I'm roaming the land in search of\n"
 	.string "talented TRAINERS.\p"
 	.string "I'm sorry to have taken your time.$"
+
+PetalburgCity_ExpandedPaldea_Gentleman_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_OKIDOGI
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_ExpandedPaldea_Gentleman_OKIDOGI
+	getcaughtmon SPECIES_MUNKIDORI
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_ExpandedPaldea_Gentleman_MUNKIDORI
+	getcaughtmon SPECIES_FEZANDIPITI
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_ExpandedPaldea_Gentleman_FEZANDIPITI
+	getcaughtmon SPECIES_OGERPON
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_ExpandedPaldea_Gentleman_OGERPON
+	getcaughtmon SPECIES_PECHARUNT
+	goto_if_eq VAR_RESULT, FALSE, PetalburgCity_ExpandedPaldea_Gentleman_PECHARUNT
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_DoneText, MSGBOX_DEFAULT
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_OKIDOGI::
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_OKIDOGIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_OKIDOGI, 60
+	dowildbattle
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_MUNKIDORI::
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_MUNKIDORIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_MUNKIDORI, 60
+	dowildbattle
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_FEZANDIPITI::
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_FEZANDIPITIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_FEZANDIPITI, 60
+	dowildbattle
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_OGERPON::
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_OGERPONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_OGERPON, 60
+	dowildbattle
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_PECHARUNT::
+	msgbox PetalburgCity_ExpandedPaldea_Gentleman_PECHARUNTText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_PECHARUNT, 50
+	dowildbattle
+	goto PetalburgCity_ExpandedPaldea_Gentleman_End
+PetalburgCity_ExpandedPaldea_Gentleman_End::
+	release
+	end
+PetalburgCity_ExpandedPaldea_Gentleman_DoneText:
+	.string "The rare POKéMON have been found.$"
+PetalburgCity_ExpandedPaldea_Gentleman_OKIDOGIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "OKIDOGI?$"
+PetalburgCity_ExpandedPaldea_Gentleman_MUNKIDORIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "MUNKIDORI?$"
+PetalburgCity_ExpandedPaldea_Gentleman_FEZANDIPITIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "FEZANDIPITI?$"
+PetalburgCity_ExpandedPaldea_Gentleman_OGERPONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "OGERPON?$"
+PetalburgCity_ExpandedPaldea_Gentleman_PECHARUNTText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "PECHARUNT?$"
