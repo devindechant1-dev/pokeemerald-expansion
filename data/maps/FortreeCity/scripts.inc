@@ -40,6 +40,7 @@ FortreeCity_EventScript_OldMan::
 	end
 
 FortreeCity_EventScript_Boy::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FortreeCity_ExpandedKalos_Start
 	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
 	end
 
@@ -267,3 +268,47 @@ FortreeCity_ExpandedUnova_THUNDURUSText:
 FortreeCity_ExpandedUnova_LANDORUSText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge LANDORUS?$"
+
+FortreeCity_ExpandedKalos_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_XERNEAS
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedKalos_XERNEAS
+	getcaughtmon SPECIES_YVELTAL
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedKalos_YVELTAL
+	getcaughtmon SPECIES_ZYGARDE
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedKalos_ZYGARDE
+	msgbox FortreeCity_ExpandedKalos_DoneText, MSGBOX_DEFAULT
+	goto FortreeCity_ExpandedKalos_End
+FortreeCity_ExpandedKalos_XERNEAS::
+	msgbox FortreeCity_ExpandedKalos_XERNEASText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedKalos_End
+	setwildbattle SPECIES_XERNEAS, 70
+	dowildbattle
+	goto FortreeCity_ExpandedKalos_End
+FortreeCity_ExpandedKalos_YVELTAL::
+	msgbox FortreeCity_ExpandedKalos_YVELTALText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedKalos_End
+	setwildbattle SPECIES_YVELTAL, 70
+	dowildbattle
+	goto FortreeCity_ExpandedKalos_End
+FortreeCity_ExpandedKalos_ZYGARDE::
+	msgbox FortreeCity_ExpandedKalos_ZYGARDEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedKalos_End
+	setwildbattle SPECIES_ZYGARDE, 70
+	dowildbattle
+	goto FortreeCity_ExpandedKalos_End
+FortreeCity_ExpandedKalos_End::
+	release
+	end
+FortreeCity_ExpandedKalos_DoneText:
+	.string "The rare POKéMON have been found.$"
+FortreeCity_ExpandedKalos_XERNEASText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge XERNEAS?$"
+FortreeCity_ExpandedKalos_YVELTALText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge YVELTAL?$"
+FortreeCity_ExpandedKalos_ZYGARDEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZYGARDE?$"
