@@ -379,6 +379,7 @@ Route111_EventScript_TrainerTipsSpAtkSpDef::
 	end
 
 Route111_EventScript_Man1::
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route111_ExpandedPaldea_Man1_Start
 	msgbox Route111_Text_ToughToKeepWinningUpTheRanks, MSGBOX_NPC
 	end
 
@@ -713,3 +714,62 @@ Route111_Text_TrainerHillSign:
 	.string "“Scale the heights, you hot-blooded\n"
 	.string "TRAINERS!”$"
 
+
+Route111_ExpandedPaldea_Man1_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_WO_CHIEN
+	goto_if_eq VAR_RESULT, FALSE, Route111_ExpandedPaldea_Man1_WO_CHIEN
+	getcaughtmon SPECIES_CHIEN_PAO
+	goto_if_eq VAR_RESULT, FALSE, Route111_ExpandedPaldea_Man1_CHIEN_PAO
+	getcaughtmon SPECIES_TING_LU
+	goto_if_eq VAR_RESULT, FALSE, Route111_ExpandedPaldea_Man1_TING_LU
+	getcaughtmon SPECIES_CHI_YU
+	goto_if_eq VAR_RESULT, FALSE, Route111_ExpandedPaldea_Man1_CHI_YU
+	msgbox Route111_ExpandedPaldea_Man1_DoneText, MSGBOX_DEFAULT
+	goto Route111_ExpandedPaldea_Man1_End
+Route111_ExpandedPaldea_Man1_WO_CHIEN::
+	msgbox Route111_ExpandedPaldea_Man1_WO_CHIENText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_ExpandedPaldea_Man1_End
+	setwildbattle SPECIES_WO_CHIEN, 60
+	dowildbattle
+	goto Route111_ExpandedPaldea_Man1_End
+Route111_ExpandedPaldea_Man1_CHIEN_PAO::
+	msgbox Route111_ExpandedPaldea_Man1_CHIEN_PAOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_ExpandedPaldea_Man1_End
+	setwildbattle SPECIES_CHIEN_PAO, 60
+	dowildbattle
+	goto Route111_ExpandedPaldea_Man1_End
+Route111_ExpandedPaldea_Man1_TING_LU::
+	msgbox Route111_ExpandedPaldea_Man1_TING_LUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_ExpandedPaldea_Man1_End
+	setwildbattle SPECIES_TING_LU, 60
+	dowildbattle
+	goto Route111_ExpandedPaldea_Man1_End
+Route111_ExpandedPaldea_Man1_CHI_YU::
+	msgbox Route111_ExpandedPaldea_Man1_CHI_YUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route111_ExpandedPaldea_Man1_End
+	setwildbattle SPECIES_CHI_YU, 60
+	dowildbattle
+	goto Route111_ExpandedPaldea_Man1_End
+Route111_ExpandedPaldea_Man1_End::
+	release
+	end
+Route111_ExpandedPaldea_Man1_DoneText:
+	.string "The rare POKéMON have been found.$"
+Route111_ExpandedPaldea_Man1_WO_CHIENText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "WO CHIEN?$"
+Route111_ExpandedPaldea_Man1_CHIEN_PAOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "CHIEN PAO?$"
+Route111_ExpandedPaldea_Man1_TING_LUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "TING LU?$"
+Route111_ExpandedPaldea_Man1_CHI_YUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "CHI YU?$"
