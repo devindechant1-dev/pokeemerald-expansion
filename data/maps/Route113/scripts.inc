@@ -22,6 +22,7 @@ Route113_EventScript_DontSetAshWeather::
 	return
 
 Route113_EventScript_Gentleman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, Route113_ExpandedPaldea_Gentleman_Start
 	msgbox Route113_Text_AshCanBeFashionedIntoGlass, MSGBOX_NPC
 	end
 
@@ -163,3 +164,134 @@ Route113_Text_GlassWorkshopSign:
 	.string "GLASS WORKSHOP\n"
 	.string "“Turning Volcanic Ash into Glass Items”$"
 
+
+Route113_ExpandedPaldea_Gentleman_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_GREAT_TUSK
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_GREAT_TUSK
+	getcaughtmon SPECIES_SCREAM_TAIL
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_SCREAM_TAIL
+	getcaughtmon SPECIES_BRUTE_BONNET
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_BRUTE_BONNET
+	getcaughtmon SPECIES_FLUTTER_MANE
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_FLUTTER_MANE
+	getcaughtmon SPECIES_SLITHER_WING
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_SLITHER_WING
+	getcaughtmon SPECIES_SANDY_SHOCKS
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_SANDY_SHOCKS
+	getcaughtmon SPECIES_ROARING_MOON
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_ROARING_MOON
+	getcaughtmon SPECIES_WALKING_WAKE
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_WALKING_WAKE
+	getcaughtmon SPECIES_GOUGING_FIRE
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_GOUGING_FIRE
+	getcaughtmon SPECIES_RAGING_BOLT
+	goto_if_eq VAR_RESULT, FALSE, Route113_ExpandedPaldea_Gentleman_RAGING_BOLT
+	msgbox Route113_ExpandedPaldea_Gentleman_DoneText, MSGBOX_DEFAULT
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_GREAT_TUSK::
+	msgbox Route113_ExpandedPaldea_Gentleman_GREAT_TUSKText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_GREAT_TUSK, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_SCREAM_TAIL::
+	msgbox Route113_ExpandedPaldea_Gentleman_SCREAM_TAILText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_SCREAM_TAIL, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_BRUTE_BONNET::
+	msgbox Route113_ExpandedPaldea_Gentleman_BRUTE_BONNETText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_BRUTE_BONNET, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_FLUTTER_MANE::
+	msgbox Route113_ExpandedPaldea_Gentleman_FLUTTER_MANEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_FLUTTER_MANE, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_SLITHER_WING::
+	msgbox Route113_ExpandedPaldea_Gentleman_SLITHER_WINGText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_SLITHER_WING, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_SANDY_SHOCKS::
+	msgbox Route113_ExpandedPaldea_Gentleman_SANDY_SHOCKSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_SANDY_SHOCKS, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_ROARING_MOON::
+	msgbox Route113_ExpandedPaldea_Gentleman_ROARING_MOONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_ROARING_MOON, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_WALKING_WAKE::
+	msgbox Route113_ExpandedPaldea_Gentleman_WALKING_WAKEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_WALKING_WAKE, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_GOUGING_FIRE::
+	msgbox Route113_ExpandedPaldea_Gentleman_GOUGING_FIREText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_GOUGING_FIRE, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_RAGING_BOLT::
+	msgbox Route113_ExpandedPaldea_Gentleman_RAGING_BOLTText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route113_ExpandedPaldea_Gentleman_End
+	setwildbattle SPECIES_RAGING_BOLT, 60
+	dowildbattle
+	goto Route113_ExpandedPaldea_Gentleman_End
+Route113_ExpandedPaldea_Gentleman_End::
+	release
+	end
+Route113_ExpandedPaldea_Gentleman_DoneText:
+	.string "The rare POKéMON have been found.$"
+Route113_ExpandedPaldea_Gentleman_GREAT_TUSKText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "GREAT TUSK?$"
+Route113_ExpandedPaldea_Gentleman_SCREAM_TAILText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "SCREAM TAIL?$"
+Route113_ExpandedPaldea_Gentleman_BRUTE_BONNETText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "BRUTE BONNET?$"
+Route113_ExpandedPaldea_Gentleman_FLUTTER_MANEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "FLUTTER MANE?$"
+Route113_ExpandedPaldea_Gentleman_SLITHER_WINGText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "SLITHER WING?$"
+Route113_ExpandedPaldea_Gentleman_SANDY_SHOCKSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "SANDY SHOCKS?$"
+Route113_ExpandedPaldea_Gentleman_ROARING_MOONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "ROARING MOON?$"
+Route113_ExpandedPaldea_Gentleman_WALKING_WAKEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "WALKING WAKE?$"
+Route113_ExpandedPaldea_Gentleman_GOUGING_FIREText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "GOUGING FIRE?$"
+Route113_ExpandedPaldea_Gentleman_RAGING_BOLTText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "RAGING BOLT?$"
