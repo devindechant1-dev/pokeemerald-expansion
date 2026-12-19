@@ -23,6 +23,7 @@ MauvilleCity_EventScript_Boy::
 	end
 
 MauvilleCity_EventScript_Maniac::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MauvilleCity_ExpandedPaldea_Maniac_Start
 	msgbox MauvilleCity_Text_AllSortsOfPeopleComeThrough, MSGBOX_NPC
 	end
 
@@ -662,3 +663,50 @@ MauvilleCity_Text_ExplainTV:
 
 MauvilleCity_Text_BeenCheckingOutTV:
 	.string "Hi, have you been checking out TVs?$"
+
+MauvilleCity_ExpandedPaldea_Maniac_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_KORAIDON
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_Maniac_KORAIDON
+	getcaughtmon SPECIES_MIRAIDON
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_Maniac_MIRAIDON
+	getcaughtmon SPECIES_TERAPAGOS
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_Maniac_TERAPAGOS
+	msgbox MauvilleCity_ExpandedPaldea_Maniac_DoneText, MSGBOX_DEFAULT
+	goto MauvilleCity_ExpandedPaldea_Maniac_End
+MauvilleCity_ExpandedPaldea_Maniac_KORAIDON::
+	msgbox MauvilleCity_ExpandedPaldea_Maniac_KORAIDONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_Maniac_End
+	setwildbattle SPECIES_KORAIDON, 70
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_Maniac_End
+MauvilleCity_ExpandedPaldea_Maniac_MIRAIDON::
+	msgbox MauvilleCity_ExpandedPaldea_Maniac_MIRAIDONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_Maniac_End
+	setwildbattle SPECIES_MIRAIDON, 70
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_Maniac_End
+MauvilleCity_ExpandedPaldea_Maniac_TERAPAGOS::
+	msgbox MauvilleCity_ExpandedPaldea_Maniac_TERAPAGOSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_Maniac_End
+	setwildbattle SPECIES_TERAPAGOS, 70
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_Maniac_End
+MauvilleCity_ExpandedPaldea_Maniac_End::
+	release
+	end
+MauvilleCity_ExpandedPaldea_Maniac_DoneText:
+	.string "The rare POKéMON have been found.$"
+MauvilleCity_ExpandedPaldea_Maniac_KORAIDONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "KORAIDON?$"
+MauvilleCity_ExpandedPaldea_Maniac_MIRAIDONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "MIRAIDON?$"
+MauvilleCity_ExpandedPaldea_Maniac_TERAPAGOSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "TERAPAGOS?$"
