@@ -47,6 +47,7 @@ MossdeepCity_EventScript_ExpertM::
 	end
 
 MossdeepCity_EventScript_Girl::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_ExpandedGalar_Start
 	msgbox MossdeepCity_Text_NiceIfWorldCoveredByFlowers, MSGBOX_NPC
 	end
 
@@ -639,3 +640,47 @@ MossdeepCity_ExpandedAlola_LUNALAText:
 MossdeepCity_ExpandedAlola_NECROZMAText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge NECROZMA?$"
+
+MossdeepCity_ExpandedGalar_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_ZACIAN
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedGalar_ZACIAN
+	getcaughtmon SPECIES_ZAMAZENTA
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedGalar_ZAMAZENTA
+	getcaughtmon SPECIES_ETERNATUS
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedGalar_ETERNATUS
+	msgbox MossdeepCity_ExpandedGalar_DoneText, MSGBOX_DEFAULT
+	goto MossdeepCity_ExpandedGalar_End
+MossdeepCity_ExpandedGalar_ZACIAN::
+	msgbox MossdeepCity_ExpandedGalar_ZACIANText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedGalar_End
+	setwildbattle SPECIES_ZACIAN, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedGalar_End
+MossdeepCity_ExpandedGalar_ZAMAZENTA::
+	msgbox MossdeepCity_ExpandedGalar_ZAMAZENTAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedGalar_End
+	setwildbattle SPECIES_ZAMAZENTA, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedGalar_End
+MossdeepCity_ExpandedGalar_ETERNATUS::
+	msgbox MossdeepCity_ExpandedGalar_ETERNATUSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedGalar_End
+	setwildbattle SPECIES_ETERNATUS, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedGalar_End
+MossdeepCity_ExpandedGalar_End::
+	release
+	end
+MossdeepCity_ExpandedGalar_DoneText:
+	.string "The rare POKéMON have been found.$"
+MossdeepCity_ExpandedGalar_ZACIANText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZACIAN?$"
+MossdeepCity_ExpandedGalar_ZAMAZENTAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZAMAZENTA?$"
+MossdeepCity_ExpandedGalar_ETERNATUSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ETERNATUS?$"
