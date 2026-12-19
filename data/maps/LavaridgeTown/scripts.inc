@@ -219,6 +219,7 @@ LavaridgeTown_EventScript_Twin::
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman1::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LavaridgeTown_ExpandedUnova_Start
 	msgbox LavaridgeTown_Text_IfPokemonInHotSprings, MSGBOX_NPC
 	end
 
@@ -472,3 +473,47 @@ LavaridgeTown_ExpandedSinnoh_DoneText:
 LavaridgeTown_ExpandedSinnoh_HEATRANText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge HEATRAN?$"
+
+LavaridgeTown_ExpandedUnova_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_RESHIRAM
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedUnova_RESHIRAM
+	getcaughtmon SPECIES_ZEKROM
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedUnova_ZEKROM
+	getcaughtmon SPECIES_KYUREM
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedUnova_KYUREM
+	msgbox LavaridgeTown_ExpandedUnova_DoneText, MSGBOX_DEFAULT
+	goto LavaridgeTown_ExpandedUnova_End
+LavaridgeTown_ExpandedUnova_RESHIRAM::
+	msgbox LavaridgeTown_ExpandedUnova_RESHIRAMText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedUnova_End
+	setwildbattle SPECIES_RESHIRAM, 70
+	dowildbattle
+	goto LavaridgeTown_ExpandedUnova_End
+LavaridgeTown_ExpandedUnova_ZEKROM::
+	msgbox LavaridgeTown_ExpandedUnova_ZEKROMText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedUnova_End
+	setwildbattle SPECIES_ZEKROM, 70
+	dowildbattle
+	goto LavaridgeTown_ExpandedUnova_End
+LavaridgeTown_ExpandedUnova_KYUREM::
+	msgbox LavaridgeTown_ExpandedUnova_KYUREMText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedUnova_End
+	setwildbattle SPECIES_KYUREM, 70
+	dowildbattle
+	goto LavaridgeTown_ExpandedUnova_End
+LavaridgeTown_ExpandedUnova_End::
+	release
+	end
+LavaridgeTown_ExpandedUnova_DoneText:
+	.string "The rare POKéMON have been found.$"
+LavaridgeTown_ExpandedUnova_RESHIRAMText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge RESHIRAM?$"
+LavaridgeTown_ExpandedUnova_ZEKROMText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZEKROM?$"
+LavaridgeTown_ExpandedUnova_KYUREMText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge KYUREM?$"
