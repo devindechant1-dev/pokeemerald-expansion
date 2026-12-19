@@ -20,6 +20,7 @@ PacifidlogTown_EventScript_Girl::
 	end
 
 PacifidlogTown_EventScript_Fisherman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, PacifidlogTown_EventScript_CreationTrio
 	msgbox PacifidlogTown_Text_SkyPillarTooScary, MSGBOX_NPC
 	end
 
@@ -52,3 +53,36 @@ PacifidlogTown_Text_TownSign:
 	.string "“Where the morning sun smiles upon\n"
 	.string "the waters.”$"
 
+
+PacifidlogTown_EventScript_CreationTrio::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_DIALGA
+	goto_if_eq VAR_RESULT, FALSE, PacifidlogTown_EventScript_Dialga
+	getcaughtmon SPECIES_PALKIA
+	goto_if_eq VAR_RESULT, FALSE, PacifidlogTown_EventScript_Palkia
+	msgbox PacifidlogTown_Text_CreationComplete, MSGBOX_DEFAULT
+	goto PacifidlogTown_EventScript_CreationEnd
+PacifidlogTown_EventScript_Dialga::
+	msgbox PacifidlogTown_Text_DialgaOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PacifidlogTown_EventScript_CreationEnd
+	setwildbattle SPECIES_DIALGA, 70
+	dowildbattle
+	goto PacifidlogTown_EventScript_CreationEnd
+PacifidlogTown_EventScript_Palkia::
+	msgbox PacifidlogTown_Text_PalkiaOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PacifidlogTown_EventScript_CreationEnd
+	setwildbattle SPECIES_PALKIA, 70
+	dowildbattle
+PacifidlogTown_EventScript_CreationEnd::
+	release
+	end
+PacifidlogTown_Text_DialgaOffer:
+	.string "Time is twisting near SKY PILLAR.\p"
+	.string "Will you challenge DIALGA?$"
+PacifidlogTown_Text_PalkiaOffer:
+	.string "Space itself is shifting.\p"
+	.string "Will you challenge PALKIA?$"
+PacifidlogTown_Text_CreationComplete:
+	.string "Time and space are in balance.\p"
+	.string "Seek the spirits at MT. PYRE.$"
