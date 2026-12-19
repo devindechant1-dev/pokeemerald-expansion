@@ -29,6 +29,7 @@ FortreeCity_EventScript_WomanGymAccessible::
 	end
 
 FortreeCity_EventScript_Girl::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FortreeCity_ExpandedSinnoh_Start
 	msgbox FortreeCity_Text_TreesGrowByDrinkingRainwater, MSGBOX_NPC
 	end
 
@@ -188,3 +189,36 @@ FortreeCity_ExpandedLegend_SUICUNEText:
 FortreeCity_ExpandedLegend_CELEBIText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge CELEBI?$"
+
+FortreeCity_ExpandedSinnoh_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_SHAYMIN
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedSinnoh_SHAYMIN
+	getcaughtmon SPECIES_MESPRIT
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedSinnoh_MESPRIT
+	msgbox FortreeCity_ExpandedSinnoh_DoneText, MSGBOX_DEFAULT
+	goto FortreeCity_ExpandedSinnoh_End
+FortreeCity_ExpandedSinnoh_SHAYMIN::
+	msgbox FortreeCity_ExpandedSinnoh_SHAYMINText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_SHAYMIN, 50
+	dowildbattle
+	goto FortreeCity_ExpandedSinnoh_End
+FortreeCity_ExpandedSinnoh_MESPRIT::
+	msgbox FortreeCity_ExpandedSinnoh_MESPRITText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_MESPRIT, 50
+	dowildbattle
+	goto FortreeCity_ExpandedSinnoh_End
+FortreeCity_ExpandedSinnoh_End::
+	release
+	end
+FortreeCity_ExpandedSinnoh_DoneText:
+	.string "The rare POKéMON have been found.$"
+FortreeCity_ExpandedSinnoh_SHAYMINText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge SHAYMIN?$"
+FortreeCity_ExpandedSinnoh_MESPRITText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MESPRIT?$"
