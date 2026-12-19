@@ -98,6 +98,7 @@ LilycoveCity_EventScript_Woman2AquaGone::
 	end
 
 LilycoveCity_EventScript_Man2::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_ExpandedKalos_Start
 	msgbox LilycoveCity_Text_ImArtDealer, MSGBOX_NPC
 	end
 
@@ -845,3 +846,36 @@ LilycoveCity_ExpandedUnova_MELOETTAText:
 LilycoveCity_ExpandedUnova_VICTINIText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge VICTINI?$"
+
+LilycoveCity_ExpandedKalos_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_DIANCIE
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedKalos_DIANCIE
+	getcaughtmon SPECIES_HOOPA
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedKalos_HOOPA
+	msgbox LilycoveCity_ExpandedKalos_DoneText, MSGBOX_DEFAULT
+	goto LilycoveCity_ExpandedKalos_End
+LilycoveCity_ExpandedKalos_DIANCIE::
+	msgbox LilycoveCity_ExpandedKalos_DIANCIEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedKalos_End
+	setwildbattle SPECIES_DIANCIE, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedKalos_End
+LilycoveCity_ExpandedKalos_HOOPA::
+	msgbox LilycoveCity_ExpandedKalos_HOOPAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedKalos_End
+	setwildbattle SPECIES_HOOPA, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedKalos_End
+LilycoveCity_ExpandedKalos_End::
+	release
+	end
+LilycoveCity_ExpandedKalos_DoneText:
+	.string "The rare POKéMON have been found.$"
+LilycoveCity_ExpandedKalos_DIANCIEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge DIANCIE?$"
+LilycoveCity_ExpandedKalos_HOOPAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge HOOPA?$"
