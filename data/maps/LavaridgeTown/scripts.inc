@@ -206,6 +206,7 @@ LavaridgeTown_EventScript_EnteredHotSprings::
 	end
 
 LavaridgeTown_EventScript_ExpertM::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LavaridgeTown_ExpandedLegend_Start
 	msgbox LavaridgeTown_Text_HotSpringsNeverRunDry, MSGBOX_NPC
 	end
 
@@ -404,3 +405,47 @@ LavaridgeTown_Text_HerbShopSign:
 	.string "POKéMON HERB SHOP\n"
 	.string "“Bitter taste--better cure!”$"
 
+
+LavaridgeTown_ExpandedLegend_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_MOLTRES
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedLegend_MOLTRES
+	getcaughtmon SPECIES_ENTEI
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedLegend_ENTEI
+	getcaughtmon SPECIES_HO_OH
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedLegend_HO_OH
+	msgbox LavaridgeTown_ExpandedLegend_DoneText, MSGBOX_DEFAULT
+	goto LavaridgeTown_ExpandedLegend_End
+LavaridgeTown_ExpandedLegend_MOLTRES::
+	msgbox LavaridgeTown_ExpandedLegend_MOLTRESText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedLegend_End
+	setwildbattle SPECIES_MOLTRES, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedLegend_End
+LavaridgeTown_ExpandedLegend_ENTEI::
+	msgbox LavaridgeTown_ExpandedLegend_ENTEIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedLegend_End
+	setwildbattle SPECIES_ENTEI, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedLegend_End
+LavaridgeTown_ExpandedLegend_HO_OH::
+	msgbox LavaridgeTown_ExpandedLegend_HO_OHText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedLegend_End
+	setwildbattle SPECIES_HO_OH, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedLegend_End
+LavaridgeTown_ExpandedLegend_End::
+	release
+	end
+LavaridgeTown_ExpandedLegend_DoneText:
+	.string "The rare POKéMON have been found.$"
+LavaridgeTown_ExpandedLegend_MOLTRESText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MOLTRES?$"
+LavaridgeTown_ExpandedLegend_ENTEIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ENTEI?$"
+LavaridgeTown_ExpandedLegend_HO_OHText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge HO-OH?$"
