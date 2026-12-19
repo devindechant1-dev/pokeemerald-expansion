@@ -77,7 +77,7 @@ MtPyre_6F_EventScript_GiratinaGate::
 	getcaughtmon SPECIES_PALKIA
 	goto_if_eq VAR_RESULT, FALSE, MtPyre_6F_EventScript_GiratinaHint
 	getcaughtmon SPECIES_GIRATINA
-	goto_if_ne VAR_RESULT, FALSE, MtPyre_6F_EventScript_GiratinaHint
+	goto_if_ne VAR_RESULT, FALSE, MtPyre_6F_EventScript_ArceusGate
 	msgbox MtPyre_6F_Text_GiratinaOffer, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, MtPyre_6F_EventScript_GiratinaEnd
 	setwildbattle SPECIES_GIRATINA, 70
@@ -95,3 +95,20 @@ MtPyre_6F_Text_GiratinaOffer:
 MtPyre_6F_Text_GiratinaHint:
 	.string "Time and space hold the key\n"
 	.string "to the world beyond.$"
+
+MtPyre_6F_EventScript_ArceusGate::
+	getcaughtmon SPECIES_ARCEUS
+	goto_if_ne VAR_RESULT, FALSE, MtPyre_6F_EventScript_ArceusComplete
+	msgbox MtPyre_6F_Text_ArceusOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtPyre_6F_EventScript_GiratinaEnd
+	setwildbattle SPECIES_ARCEUS, 80
+	dowildbattle
+	goto MtPyre_6F_EventScript_GiratinaEnd
+MtPyre_6F_EventScript_ArceusComplete::
+	msgbox MtPyre_6F_Text_ArceusComplete, MSGBOX_DEFAULT
+	goto MtPyre_6F_EventScript_GiratinaEnd
+MtPyre_6F_Text_ArceusOffer:
+	.string "Time, space and shadows unite.\p"
+	.string "Will you challenge ARCEUS?$"
+MtPyre_6F_Text_ArceusComplete:
+	.string "The ancient powers are in harmony.$"
