@@ -41,6 +41,7 @@ MossdeepCity_EventScript_NinjaBoy::
 	end
 
 MossdeepCity_EventScript_ExpertM::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_ExpandedLegend_Start
 	msgbox MossdeepCity_Text_LifeNeedsSeaToLive, MSGBOX_NPC
 	end
 
@@ -426,3 +427,47 @@ MossdeepCity_Text_SootopolisNewGymLeader:
 	.string "People tell me the new LEADER once\n"
 	.string "mentored WALLACE.$"
 
+
+MossdeepCity_ExpandedLegend_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_ZAPDOS
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedLegend_ZAPDOS
+	getcaughtmon SPECIES_RAIKOU
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedLegend_RAIKOU
+	getcaughtmon SPECIES_LUGIA
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedLegend_LUGIA
+	msgbox MossdeepCity_ExpandedLegend_DoneText, MSGBOX_DEFAULT
+	goto MossdeepCity_ExpandedLegend_End
+MossdeepCity_ExpandedLegend_ZAPDOS::
+	msgbox MossdeepCity_ExpandedLegend_ZAPDOSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedLegend_End
+	setwildbattle SPECIES_ZAPDOS, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedLegend_End
+MossdeepCity_ExpandedLegend_RAIKOU::
+	msgbox MossdeepCity_ExpandedLegend_RAIKOUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedLegend_End
+	setwildbattle SPECIES_RAIKOU, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedLegend_End
+MossdeepCity_ExpandedLegend_LUGIA::
+	msgbox MossdeepCity_ExpandedLegend_LUGIAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedLegend_End
+	setwildbattle SPECIES_LUGIA, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedLegend_End
+MossdeepCity_ExpandedLegend_End::
+	release
+	end
+MossdeepCity_ExpandedLegend_DoneText:
+	.string "The rare POKéMON have been found.$"
+MossdeepCity_ExpandedLegend_ZAPDOSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZAPDOS?$"
+MossdeepCity_ExpandedLegend_RAIKOUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge RAIKOU?$"
+MossdeepCity_ExpandedLegend_LUGIAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge LUGIA?$"
