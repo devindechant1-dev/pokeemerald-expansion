@@ -129,6 +129,7 @@ LilycoveCity_EventScript_Sailor1::
 	end
 
 LilycoveCity_EventScript_FatMan::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_ExpandedAlola_Start
 	msgbox LilycoveCity_Text_SawTallTowerOnRoute131, MSGBOX_NPC
 	end
 
@@ -879,3 +880,69 @@ LilycoveCity_ExpandedKalos_DIANCIEText:
 LilycoveCity_ExpandedKalos_HOOPAText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge HOOPA?$"
+
+LilycoveCity_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_GUZZLORD
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedAlola_GUZZLORD
+	getcaughtmon SPECIES_POIPOLE
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedAlola_POIPOLE
+	getcaughtmon SPECIES_NAGANADEL
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedAlola_NAGANADEL
+	getcaughtmon SPECIES_STAKATAKA
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedAlola_STAKATAKA
+	getcaughtmon SPECIES_BLACEPHALON
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedAlola_BLACEPHALON
+	msgbox LilycoveCity_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_GUZZLORD::
+	msgbox LilycoveCity_ExpandedAlola_GUZZLORDText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedAlola_End
+	setwildbattle SPECIES_GUZZLORD, 60
+	dowildbattle
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_POIPOLE::
+	msgbox LilycoveCity_ExpandedAlola_POIPOLEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedAlola_End
+	setwildbattle SPECIES_POIPOLE, 20
+	dowildbattle
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_NAGANADEL::
+	msgbox LilycoveCity_ExpandedAlola_NAGANADELText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedAlola_End
+	setwildbattle SPECIES_NAGANADEL, 60
+	dowildbattle
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_STAKATAKA::
+	msgbox LilycoveCity_ExpandedAlola_STAKATAKAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedAlola_End
+	setwildbattle SPECIES_STAKATAKA, 60
+	dowildbattle
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_BLACEPHALON::
+	msgbox LilycoveCity_ExpandedAlola_BLACEPHALONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedAlola_End
+	setwildbattle SPECIES_BLACEPHALON, 60
+	dowildbattle
+	goto LilycoveCity_ExpandedAlola_End
+LilycoveCity_ExpandedAlola_End::
+	release
+	end
+LilycoveCity_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+LilycoveCity_ExpandedAlola_GUZZLORDText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge GUZZLORD?$"
+LilycoveCity_ExpandedAlola_POIPOLEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge POIPOLE?$"
+LilycoveCity_ExpandedAlola_NAGANADELText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge NAGANADEL?$"
+LilycoveCity_ExpandedAlola_STAKATAKAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge STAKATAKA?$"
+LilycoveCity_ExpandedAlola_BLACEPHALONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge BLACEPHALON?$"
