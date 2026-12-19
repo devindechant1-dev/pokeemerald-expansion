@@ -45,6 +45,7 @@ FortreeCity_EventScript_Boy::
 	end
 
 FortreeCity_EventScript_GameboyKid::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FortreeCity_ExpandedGalar_Start
 	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
 	end
 
@@ -312,3 +313,36 @@ FortreeCity_ExpandedKalos_YVELTALText:
 FortreeCity_ExpandedKalos_ZYGARDEText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge ZYGARDE?$"
+
+FortreeCity_ExpandedGalar_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_ZARUDE
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedGalar_ZARUDE
+	getcaughtmon SPECIES_ENAMORUS
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedGalar_ENAMORUS
+	msgbox FortreeCity_ExpandedGalar_DoneText, MSGBOX_DEFAULT
+	goto FortreeCity_ExpandedGalar_End
+FortreeCity_ExpandedGalar_ZARUDE::
+	msgbox FortreeCity_ExpandedGalar_ZARUDEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedGalar_End
+	setwildbattle SPECIES_ZARUDE, 50
+	dowildbattle
+	goto FortreeCity_ExpandedGalar_End
+FortreeCity_ExpandedGalar_ENAMORUS::
+	msgbox FortreeCity_ExpandedGalar_ENAMORUSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedGalar_End
+	setwildbattle SPECIES_ENAMORUS, 60
+	dowildbattle
+	goto FortreeCity_ExpandedGalar_End
+FortreeCity_ExpandedGalar_End::
+	release
+	end
+FortreeCity_ExpandedGalar_DoneText:
+	.string "The rare POKéMON have been found.$"
+FortreeCity_ExpandedGalar_ZARUDEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZARUDE?$"
+FortreeCity_ExpandedGalar_ENAMORUSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ENAMORUS?$"
