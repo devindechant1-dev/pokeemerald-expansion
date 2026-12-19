@@ -32,6 +32,7 @@ MauvilleCity_EventScript_Woman::
 	end
 
 MauvilleCity_EventScript_RichBoy::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MauvilleCity_ExpandedPaldea_RichBoy_Start
 	msgbox MauvilleCity_Text_PokemonCanJumpYouOnBike, MSGBOX_NPC
 	end
 
@@ -710,3 +711,134 @@ MauvilleCity_ExpandedPaldea_Maniac_TERAPAGOSText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge\n"
 	.string "TERAPAGOS?$"
+
+MauvilleCity_ExpandedPaldea_RichBoy_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_IRON_TREADS
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_TREADS
+	getcaughtmon SPECIES_IRON_BUNDLE
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_BUNDLE
+	getcaughtmon SPECIES_IRON_HANDS
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_HANDS
+	getcaughtmon SPECIES_IRON_JUGULIS
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_JUGULIS
+	getcaughtmon SPECIES_IRON_MOTH
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_MOTH
+	getcaughtmon SPECIES_IRON_THORNS
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_THORNS
+	getcaughtmon SPECIES_IRON_VALIANT
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_VALIANT
+	getcaughtmon SPECIES_IRON_LEAVES
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_LEAVES
+	getcaughtmon SPECIES_IRON_BOULDER
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_BOULDER
+	getcaughtmon SPECIES_IRON_CROWN
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_ExpandedPaldea_RichBoy_IRON_CROWN
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_DoneText, MSGBOX_DEFAULT
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_TREADS::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_TREADSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_TREADS, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_BUNDLE::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_BUNDLEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_BUNDLE, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_HANDS::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_HANDSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_HANDS, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_JUGULIS::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_JUGULISText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_JUGULIS, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_MOTH::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_MOTHText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_MOTH, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_THORNS::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_THORNSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_THORNS, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_VALIANT::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_VALIANTText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_VALIANT, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_LEAVES::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_LEAVESText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_LEAVES, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_BOULDER::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_BOULDERText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_BOULDER, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_CROWN::
+	msgbox MauvilleCity_ExpandedPaldea_RichBoy_IRON_CROWNText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MauvilleCity_ExpandedPaldea_RichBoy_End
+	setwildbattle SPECIES_IRON_CROWN, 60
+	dowildbattle
+	goto MauvilleCity_ExpandedPaldea_RichBoy_End
+MauvilleCity_ExpandedPaldea_RichBoy_End::
+	release
+	end
+MauvilleCity_ExpandedPaldea_RichBoy_DoneText:
+	.string "The rare POKéMON have been found.$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_TREADSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON TREADS?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_BUNDLEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON BUNDLE?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_HANDSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON HANDS?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_JUGULISText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON JUGULIS?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_MOTHText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON MOTH?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_THORNSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON THORNS?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_VALIANTText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON VALIANT?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_LEAVESText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON LEAVES?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_BOULDERText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON BOULDER?$"
+MauvilleCity_ExpandedPaldea_RichBoy_IRON_CROWNText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge\n"
+	.string "IRON CROWN?$"
