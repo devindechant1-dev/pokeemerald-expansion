@@ -215,6 +215,7 @@ LavaridgeTown_EventScript_OldMan::
 	end
 
 LavaridgeTown_EventScript_Twin::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LavaridgeTown_ExpandedGalar_Start
 	msgbox LavaridgeTown_Text_BatheInHotSpringsEveryDay, MSGBOX_NPC
 	end
 
@@ -540,3 +541,47 @@ LavaridgeTown_ExpandedKalos_DoneText:
 LavaridgeTown_ExpandedKalos_VOLCANIONText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge VOLCANION?$"
+
+LavaridgeTown_ExpandedGalar_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_GLASTRIER
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedGalar_GLASTRIER
+	getcaughtmon SPECIES_SPECTRIER
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedGalar_SPECTRIER
+	getcaughtmon SPECIES_CALYREX
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedGalar_CALYREX
+	msgbox LavaridgeTown_ExpandedGalar_DoneText, MSGBOX_DEFAULT
+	goto LavaridgeTown_ExpandedGalar_End
+LavaridgeTown_ExpandedGalar_GLASTRIER::
+	msgbox LavaridgeTown_ExpandedGalar_GLASTRIERText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedGalar_End
+	setwildbattle SPECIES_GLASTRIER, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedGalar_End
+LavaridgeTown_ExpandedGalar_SPECTRIER::
+	msgbox LavaridgeTown_ExpandedGalar_SPECTRIERText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedGalar_End
+	setwildbattle SPECIES_SPECTRIER, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedGalar_End
+LavaridgeTown_ExpandedGalar_CALYREX::
+	msgbox LavaridgeTown_ExpandedGalar_CALYREXText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedGalar_End
+	setwildbattle SPECIES_CALYREX, 70
+	dowildbattle
+	goto LavaridgeTown_ExpandedGalar_End
+LavaridgeTown_ExpandedGalar_End::
+	release
+	end
+LavaridgeTown_ExpandedGalar_DoneText:
+	.string "The rare POKéMON have been found.$"
+LavaridgeTown_ExpandedGalar_GLASTRIERText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge GLASTRIER?$"
+LavaridgeTown_ExpandedGalar_SPECTRIERText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge SPECTRIER?$"
+LavaridgeTown_ExpandedGalar_CALYREXText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge CALYREX?$"
