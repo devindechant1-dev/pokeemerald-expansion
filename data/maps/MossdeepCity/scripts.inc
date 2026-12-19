@@ -37,6 +37,7 @@ MossdeepCity_EventScript_SailorMagmaGone::
 	end
 
 MossdeepCity_EventScript_NinjaBoy::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_ExpandedAlola_Start
 	msgbox MossdeepCity_Text_WailmerWatching, MSGBOX_NPC
 	end
 
@@ -572,3 +573,69 @@ MossdeepCity_ExpandedUnova_VIRIZIONText:
 MossdeepCity_ExpandedUnova_KELDEOText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge KELDEO?$"
+
+MossdeepCity_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_COSMOG
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedAlola_COSMOG
+	getcaughtmon SPECIES_COSMOEM
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedAlola_COSMOEM
+	getcaughtmon SPECIES_SOLGALEO
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedAlola_SOLGALEO
+	getcaughtmon SPECIES_LUNALA
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedAlola_LUNALA
+	getcaughtmon SPECIES_NECROZMA
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedAlola_NECROZMA
+	msgbox MossdeepCity_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_COSMOG::
+	msgbox MossdeepCity_ExpandedAlola_COSMOGText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedAlola_End
+	setwildbattle SPECIES_COSMOG, 20
+	dowildbattle
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_COSMOEM::
+	msgbox MossdeepCity_ExpandedAlola_COSMOEMText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedAlola_End
+	setwildbattle SPECIES_COSMOEM, 43
+	dowildbattle
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_SOLGALEO::
+	msgbox MossdeepCity_ExpandedAlola_SOLGALEOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedAlola_End
+	setwildbattle SPECIES_SOLGALEO, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_LUNALA::
+	msgbox MossdeepCity_ExpandedAlola_LUNALAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedAlola_End
+	setwildbattle SPECIES_LUNALA, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_NECROZMA::
+	msgbox MossdeepCity_ExpandedAlola_NECROZMAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedAlola_End
+	setwildbattle SPECIES_NECROZMA, 70
+	dowildbattle
+	goto MossdeepCity_ExpandedAlola_End
+MossdeepCity_ExpandedAlola_End::
+	release
+	end
+MossdeepCity_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+MossdeepCity_ExpandedAlola_COSMOGText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge COSMOG?$"
+MossdeepCity_ExpandedAlola_COSMOEMText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge COSMOEM?$"
+MossdeepCity_ExpandedAlola_SOLGALEOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge SOLGALEO?$"
+MossdeepCity_ExpandedAlola_LUNALAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge LUNALA?$"
+MossdeepCity_ExpandedAlola_NECROZMAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge NECROZMA?$"
