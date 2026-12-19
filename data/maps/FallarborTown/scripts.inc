@@ -22,6 +22,7 @@ FallarborTown_EventScript_ExpertMNormal::
 	end
 
 FallarborTown_EventScript_Girl::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FallarborTown_ExpandedSinnoh_Start
 	msgbox FallarborTown_Text_MyPreciousAzurill, MSGBOX_NPC
 	end
 
@@ -127,3 +128,36 @@ FallarborTown_ExpandedLegend_ARTICUNOText:
 FallarborTown_ExpandedLegend_MEWTWOText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge MEWTWO?$"
+
+FallarborTown_ExpandedSinnoh_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_UXIE
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ExpandedSinnoh_UXIE
+	getcaughtmon SPECIES_REGIGIGAS
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ExpandedSinnoh_REGIGIGAS
+	msgbox FallarborTown_ExpandedSinnoh_DoneText, MSGBOX_DEFAULT
+	goto FallarborTown_ExpandedSinnoh_End
+FallarborTown_ExpandedSinnoh_UXIE::
+	msgbox FallarborTown_ExpandedSinnoh_UXIEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FallarborTown_ExpandedSinnoh_End
+	setwildbattle SPECIES_UXIE, 50
+	dowildbattle
+	goto FallarborTown_ExpandedSinnoh_End
+FallarborTown_ExpandedSinnoh_REGIGIGAS::
+	msgbox FallarborTown_ExpandedSinnoh_REGIGIGASText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FallarborTown_ExpandedSinnoh_End
+	setwildbattle SPECIES_REGIGIGAS, 60
+	dowildbattle
+	goto FallarborTown_ExpandedSinnoh_End
+FallarborTown_ExpandedSinnoh_End::
+	release
+	end
+FallarborTown_ExpandedSinnoh_DoneText:
+	.string "The rare POKéMON have been found.$"
+FallarborTown_ExpandedSinnoh_UXIEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge UXIE?$"
+FallarborTown_ExpandedSinnoh_REGIGIGASText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge REGIGIGAS?$"
