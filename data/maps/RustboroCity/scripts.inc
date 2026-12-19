@@ -1009,6 +1009,7 @@ RustboroCity_Movement_RivalApproachPlayer7:
 	step_end
 
 RustboroCity_EventScript_Boy1::
+	goto_if_set FLAG_SYS_GAME_CLEAR, RustboroCity_ExpandedAlola_Start
 	msgbox RustboroCity_Text_YouCanHave2On2Battle, MSGBOX_NPC
 	end
 
@@ -1288,3 +1289,47 @@ RustboroCity_Text_YouCanHave2On2Battle:
 	.string "they'll both challenge you.\p"
 	.string "Don't you think it'd be cool if you\n"
 	.string "could beat two TRAINERS by yourself?$"
+
+RustboroCity_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_MAGEARNA
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedAlola_MAGEARNA
+	getcaughtmon SPECIES_MELTAN
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedAlola_MELTAN
+	getcaughtmon SPECIES_MELMETAL
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedAlola_MELMETAL
+	msgbox RustboroCity_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto RustboroCity_ExpandedAlola_End
+RustboroCity_ExpandedAlola_MAGEARNA::
+	msgbox RustboroCity_ExpandedAlola_MAGEARNAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedAlola_End
+	setwildbattle SPECIES_MAGEARNA, 50
+	dowildbattle
+	goto RustboroCity_ExpandedAlola_End
+RustboroCity_ExpandedAlola_MELTAN::
+	msgbox RustboroCity_ExpandedAlola_MELTANText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedAlola_End
+	setwildbattle SPECIES_MELTAN, 20
+	dowildbattle
+	goto RustboroCity_ExpandedAlola_End
+RustboroCity_ExpandedAlola_MELMETAL::
+	msgbox RustboroCity_ExpandedAlola_MELMETALText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedAlola_End
+	setwildbattle SPECIES_MELMETAL, 50
+	dowildbattle
+	goto RustboroCity_ExpandedAlola_End
+RustboroCity_ExpandedAlola_End::
+	release
+	end
+RustboroCity_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+RustboroCity_ExpandedAlola_MAGEARNAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MAGEARNA?$"
+RustboroCity_ExpandedAlola_MELTANText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MELTAN?$"
+RustboroCity_ExpandedAlola_MELMETALText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MELMETAL?$"
