@@ -54,6 +54,7 @@ DewfordTown_EventScript_SailBackToPetalburg::
 	end
 
 DewfordTown_EventScript_Woman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, DewfordTown_ExpandedAlola_Start
 	msgbox DewfordTown_Text_TinyIslandCommunity, MSGBOX_NPC
 	end
 
@@ -789,3 +790,58 @@ DewfordTown_Text_YeahDefinitionOfInRightNow:
 	.string "Yeah, absolutely right!\p"
 	.string "“{STR_VAR_1}” is the\n"
 	.string "definition of “in” right now.$"
+
+DewfordTown_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_TAPU_KOKO
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_ExpandedAlola_TAPU_KOKO
+	getcaughtmon SPECIES_TAPU_LELE
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_ExpandedAlola_TAPU_LELE
+	getcaughtmon SPECIES_TAPU_BULU
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_ExpandedAlola_TAPU_BULU
+	getcaughtmon SPECIES_TAPU_FINI
+	goto_if_eq VAR_RESULT, FALSE, DewfordTown_ExpandedAlola_TAPU_FINI
+	msgbox DewfordTown_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto DewfordTown_ExpandedAlola_End
+DewfordTown_ExpandedAlola_TAPU_KOKO::
+	msgbox DewfordTown_ExpandedAlola_TAPU_KOKOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_ExpandedAlola_End
+	setwildbattle SPECIES_TAPU_KOKO, 60
+	dowildbattle
+	goto DewfordTown_ExpandedAlola_End
+DewfordTown_ExpandedAlola_TAPU_LELE::
+	msgbox DewfordTown_ExpandedAlola_TAPU_LELEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_ExpandedAlola_End
+	setwildbattle SPECIES_TAPU_LELE, 60
+	dowildbattle
+	goto DewfordTown_ExpandedAlola_End
+DewfordTown_ExpandedAlola_TAPU_BULU::
+	msgbox DewfordTown_ExpandedAlola_TAPU_BULUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_ExpandedAlola_End
+	setwildbattle SPECIES_TAPU_BULU, 60
+	dowildbattle
+	goto DewfordTown_ExpandedAlola_End
+DewfordTown_ExpandedAlola_TAPU_FINI::
+	msgbox DewfordTown_ExpandedAlola_TAPU_FINIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, DewfordTown_ExpandedAlola_End
+	setwildbattle SPECIES_TAPU_FINI, 60
+	dowildbattle
+	goto DewfordTown_ExpandedAlola_End
+DewfordTown_ExpandedAlola_End::
+	release
+	end
+DewfordTown_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+DewfordTown_ExpandedAlola_TAPU_KOKOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TAPU KOKO?$"
+DewfordTown_ExpandedAlola_TAPU_LELEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TAPU LELE?$"
+DewfordTown_ExpandedAlola_TAPU_BULUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TAPU BULU?$"
+DewfordTown_ExpandedAlola_TAPU_FINIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TAPU FINI?$"
