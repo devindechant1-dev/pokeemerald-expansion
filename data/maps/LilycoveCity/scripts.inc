@@ -66,6 +66,7 @@ LilycoveCity_EventScript_GirlAquaGone::
 	end
 
 LilycoveCity_EventScript_RichBoy::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_ExpandedLegend_Start
 	msgbox LilycoveCity_Text_ImFromKanto, MSGBOX_NPC
 	end
 
@@ -754,3 +755,25 @@ LilycoveCity_Text_HoneymoonVowToSeeRarePokemon:
 	.string "POKéMON as soon as we arrived.\p"
 	.string "I mean, we are totally happy!$"
 
+
+LilycoveCity_ExpandedLegend_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_MEW
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedLegend_MEW
+	msgbox LilycoveCity_ExpandedLegend_DoneText, MSGBOX_DEFAULT
+	goto LilycoveCity_ExpandedLegend_End
+LilycoveCity_ExpandedLegend_MEW::
+	msgbox LilycoveCity_ExpandedLegend_MEWText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedLegend_End
+	setwildbattle SPECIES_MEW, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedLegend_End
+LilycoveCity_ExpandedLegend_End::
+	release
+	end
+LilycoveCity_ExpandedLegend_DoneText:
+	.string "The rare POKéMON have been found.$"
+LilycoveCity_ExpandedLegend_MEWText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MEW?$"
