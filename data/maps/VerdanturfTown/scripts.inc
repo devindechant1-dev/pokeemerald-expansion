@@ -25,6 +25,7 @@ VerdanturfTown_EventScript_TwinTunnelOpen::
 	end
 
 VerdanturfTown_EventScript_Man::
+	goto_if_set FLAG_SYS_GAME_CLEAR, VerdanturfTown_ExpandedAlola_Start
 	msgbox VerdanturfTown_Text_AirCleanHere, MSGBOX_NPC
 	end
 
@@ -123,3 +124,36 @@ VerdanturfTown_Text_RusturfTunnelSign:
 	.string "“The tunnel project has been\n"
 	.string "canceled.”$"
 
+
+VerdanturfTown_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_MARSHADOW
+	goto_if_eq VAR_RESULT, FALSE, VerdanturfTown_ExpandedAlola_MARSHADOW
+	getcaughtmon SPECIES_ZERAORA
+	goto_if_eq VAR_RESULT, FALSE, VerdanturfTown_ExpandedAlola_ZERAORA
+	msgbox VerdanturfTown_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto VerdanturfTown_ExpandedAlola_End
+VerdanturfTown_ExpandedAlola_MARSHADOW::
+	msgbox VerdanturfTown_ExpandedAlola_MARSHADOWText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VerdanturfTown_ExpandedAlola_End
+	setwildbattle SPECIES_MARSHADOW, 50
+	dowildbattle
+	goto VerdanturfTown_ExpandedAlola_End
+VerdanturfTown_ExpandedAlola_ZERAORA::
+	msgbox VerdanturfTown_ExpandedAlola_ZERAORAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VerdanturfTown_ExpandedAlola_End
+	setwildbattle SPECIES_ZERAORA, 50
+	dowildbattle
+	goto VerdanturfTown_ExpandedAlola_End
+VerdanturfTown_ExpandedAlola_End::
+	release
+	end
+VerdanturfTown_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+VerdanturfTown_ExpandedAlola_MARSHADOWText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MARSHADOW?$"
+VerdanturfTown_ExpandedAlola_ZERAORAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ZERAORA?$"
