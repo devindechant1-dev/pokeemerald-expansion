@@ -227,6 +227,7 @@ LavaridgeTown_EventScript_HotSpringsOldWoman2::
 	end
 
 LavaridgeTown_EventScript_ExpertF::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LavaridgeTown_ExpandedSinnoh_Start
 	msgbox LavaridgeTown_Text_OhYouLikeHotSprings, MSGBOX_NPC
 	end
 
@@ -449,3 +450,25 @@ LavaridgeTown_ExpandedLegend_ENTEIText:
 LavaridgeTown_ExpandedLegend_HO_OHText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge HO-OH?$"
+
+LavaridgeTown_ExpandedSinnoh_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_HEATRAN
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedSinnoh_HEATRAN
+	msgbox LavaridgeTown_ExpandedSinnoh_DoneText, MSGBOX_DEFAULT
+	goto LavaridgeTown_ExpandedSinnoh_End
+LavaridgeTown_ExpandedSinnoh_HEATRAN::
+	msgbox LavaridgeTown_ExpandedSinnoh_HEATRANText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedSinnoh_End
+	setwildbattle SPECIES_HEATRAN, 60
+	dowildbattle
+	goto LavaridgeTown_ExpandedSinnoh_End
+LavaridgeTown_ExpandedSinnoh_End::
+	release
+	end
+LavaridgeTown_ExpandedSinnoh_DoneText:
+	.string "The rare POKéMON have been found.$"
+LavaridgeTown_ExpandedSinnoh_HEATRANText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge HEATRAN?$"
