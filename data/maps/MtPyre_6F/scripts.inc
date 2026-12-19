@@ -24,6 +24,7 @@ MtPyre_6F_EventScript_RematchValerie::
 
 MtPyre_6F_EventScript_Cedric::
 	trainerbattle_single TRAINER_CEDRIC, MtPyre_6F_Text_CedricIntro, MtPyre_6F_Text_CedricDefeat
+	goto_if_set FLAG_SYS_GAME_CLEAR, MtPyre_6F_EventScript_GiratinaGate
 	msgbox MtPyre_6F_Text_CedricPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -67,3 +68,30 @@ MtPyre_6F_Text_CedricPostBattle:
 	.string "would be panicked and easy to beat.\p"
 	.string "It's dirty and I won't try it again…$"
 
+
+MtPyre_6F_EventScript_GiratinaGate::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_DIALGA
+	goto_if_eq VAR_RESULT, FALSE, MtPyre_6F_EventScript_GiratinaHint
+	getcaughtmon SPECIES_PALKIA
+	goto_if_eq VAR_RESULT, FALSE, MtPyre_6F_EventScript_GiratinaHint
+	getcaughtmon SPECIES_GIRATINA
+	goto_if_ne VAR_RESULT, FALSE, MtPyre_6F_EventScript_GiratinaHint
+	msgbox MtPyre_6F_Text_GiratinaOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MtPyre_6F_EventScript_GiratinaEnd
+	setwildbattle SPECIES_GIRATINA, 70
+	dowildbattle
+MtPyre_6F_EventScript_GiratinaEnd::
+	release
+	end
+MtPyre_6F_EventScript_GiratinaHint::
+	msgbox MtPyre_6F_Text_GiratinaHint, MSGBOX_DEFAULT
+	release
+	end
+MtPyre_6F_Text_GiratinaOffer:
+	.string "Time and space tremble.\p"
+	.string "Will you face GIRATINA?$"
+MtPyre_6F_Text_GiratinaHint:
+	.string "Time and space hold the key\n"
+	.string "to the world beyond.$"
