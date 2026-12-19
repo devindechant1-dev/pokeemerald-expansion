@@ -224,6 +224,7 @@ LavaridgeTown_EventScript_HotSpringsOldWoman1::
 	end
 
 LavaridgeTown_EventScript_HotSpringsOldWoman2::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LavaridgeTown_ExpandedKalos_Start
 	msgbox LavaridgeTown_Text_HotSpringsClaims, MSGBOX_NPC
 	end
 
@@ -517,3 +518,25 @@ LavaridgeTown_ExpandedUnova_ZEKROMText:
 LavaridgeTown_ExpandedUnova_KYUREMText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge KYUREM?$"
+
+LavaridgeTown_ExpandedKalos_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_VOLCANION
+	goto_if_eq VAR_RESULT, FALSE, LavaridgeTown_ExpandedKalos_VOLCANION
+	msgbox LavaridgeTown_ExpandedKalos_DoneText, MSGBOX_DEFAULT
+	goto LavaridgeTown_ExpandedKalos_End
+LavaridgeTown_ExpandedKalos_VOLCANION::
+	msgbox LavaridgeTown_ExpandedKalos_VOLCANIONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LavaridgeTown_ExpandedKalos_End
+	setwildbattle SPECIES_VOLCANION, 50
+	dowildbattle
+	goto LavaridgeTown_ExpandedKalos_End
+LavaridgeTown_ExpandedKalos_End::
+	release
+	end
+LavaridgeTown_ExpandedKalos_DoneText:
+	.string "The rare POKéMON have been found.$"
+LavaridgeTown_ExpandedKalos_VOLCANIONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge VOLCANION?$"
