@@ -327,6 +327,7 @@ SlateportCity_EventScript_Woman2::
 	end
 
 SlateportCity_EventScript_Sailor1::
+	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_ExpandedAlola_Start
 	msgbox SlateportCity_Text_SeaIsSoWet, MSGBOX_NPC
 	end
 
@@ -1373,3 +1374,80 @@ SlateportCity_ExpandedUnova_DoneText:
 SlateportCity_ExpandedUnova_GENESECTText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge GENESECT?$"
+
+SlateportCity_ExpandedAlola_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_NIHILEGO
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_NIHILEGO
+	getcaughtmon SPECIES_BUZZWOLE
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_BUZZWOLE
+	getcaughtmon SPECIES_PHEROMOSA
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_PHEROMOSA
+	getcaughtmon SPECIES_XURKITREE
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_XURKITREE
+	getcaughtmon SPECIES_CELESTEELA
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_CELESTEELA
+	getcaughtmon SPECIES_KARTANA
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedAlola_KARTANA
+	msgbox SlateportCity_ExpandedAlola_DoneText, MSGBOX_DEFAULT
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_NIHILEGO::
+	msgbox SlateportCity_ExpandedAlola_NIHILEGOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_NIHILEGO, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_BUZZWOLE::
+	msgbox SlateportCity_ExpandedAlola_BUZZWOLEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_BUZZWOLE, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_PHEROMOSA::
+	msgbox SlateportCity_ExpandedAlola_PHEROMOSAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_PHEROMOSA, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_XURKITREE::
+	msgbox SlateportCity_ExpandedAlola_XURKITREEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_XURKITREE, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_CELESTEELA::
+	msgbox SlateportCity_ExpandedAlola_CELESTEELAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_CELESTEELA, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_KARTANA::
+	msgbox SlateportCity_ExpandedAlola_KARTANAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedAlola_End
+	setwildbattle SPECIES_KARTANA, 60
+	dowildbattle
+	goto SlateportCity_ExpandedAlola_End
+SlateportCity_ExpandedAlola_End::
+	release
+	end
+SlateportCity_ExpandedAlola_DoneText:
+	.string "The rare POKéMON have been found.$"
+SlateportCity_ExpandedAlola_NIHILEGOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge NIHILEGO?$"
+SlateportCity_ExpandedAlola_BUZZWOLEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge BUZZWOLE?$"
+SlateportCity_ExpandedAlola_PHEROMOSAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge PHEROMOSA?$"
+SlateportCity_ExpandedAlola_XURKITREEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge XURKITREE?$"
+SlateportCity_ExpandedAlola_CELESTEELAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge CELESTEELA?$"
+SlateportCity_ExpandedAlola_KARTANAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge KARTANA?$"
