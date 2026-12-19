@@ -30,6 +30,7 @@ VerdanturfTown_EventScript_Man::
 	end
 
 VerdanturfTown_EventScript_Camper::
+	goto_if_set FLAG_SYS_GAME_CLEAR, VerdanturfTown_ExpandedGalar_Start
 	msgbox VerdanturfTown_Text_MakeBattleTentDebut, MSGBOX_NPC
 	end
 
@@ -157,3 +158,36 @@ VerdanturfTown_ExpandedAlola_MARSHADOWText:
 VerdanturfTown_ExpandedAlola_ZERAORAText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge ZERAORA?$"
+
+VerdanturfTown_ExpandedGalar_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_KUBFU
+	goto_if_eq VAR_RESULT, FALSE, VerdanturfTown_ExpandedGalar_KUBFU
+	getcaughtmon SPECIES_URSHIFU
+	goto_if_eq VAR_RESULT, FALSE, VerdanturfTown_ExpandedGalar_URSHIFU
+	msgbox VerdanturfTown_ExpandedGalar_DoneText, MSGBOX_DEFAULT
+	goto VerdanturfTown_ExpandedGalar_End
+VerdanturfTown_ExpandedGalar_KUBFU::
+	msgbox VerdanturfTown_ExpandedGalar_KUBFUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VerdanturfTown_ExpandedGalar_End
+	setwildbattle SPECIES_KUBFU, 20
+	dowildbattle
+	goto VerdanturfTown_ExpandedGalar_End
+VerdanturfTown_ExpandedGalar_URSHIFU::
+	msgbox VerdanturfTown_ExpandedGalar_URSHIFUText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, VerdanturfTown_ExpandedGalar_End
+	setwildbattle SPECIES_URSHIFU, 50
+	dowildbattle
+	goto VerdanturfTown_ExpandedGalar_End
+VerdanturfTown_ExpandedGalar_End::
+	release
+	end
+VerdanturfTown_ExpandedGalar_DoneText:
+	.string "The rare POKéMON have been found.$"
+VerdanturfTown_ExpandedGalar_KUBFUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge KUBFU?$"
+VerdanturfTown_ExpandedGalar_URSHIFUText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge URSHIFU?$"
