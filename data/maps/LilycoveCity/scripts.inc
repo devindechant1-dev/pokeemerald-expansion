@@ -49,6 +49,7 @@ LilycoveCity_EventScript_ReceivedBerry::
 	end
 
 LilycoveCity_EventScript_Man3::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_ExpandedUnova_Start
 	msgbox LilycoveCity_Text_ContestHallInTown, MSGBOX_NPC
 	end
 
@@ -811,3 +812,36 @@ LilycoveCity_ExpandedSinnoh_DARKRAIText:
 LilycoveCity_ExpandedSinnoh_AZELFText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge AZELF?$"
+
+LilycoveCity_ExpandedUnova_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_MELOETTA
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedUnova_MELOETTA
+	getcaughtmon SPECIES_VICTINI
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedUnova_VICTINI
+	msgbox LilycoveCity_ExpandedUnova_DoneText, MSGBOX_DEFAULT
+	goto LilycoveCity_ExpandedUnova_End
+LilycoveCity_ExpandedUnova_MELOETTA::
+	msgbox LilycoveCity_ExpandedUnova_MELOETTAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedUnova_End
+	setwildbattle SPECIES_MELOETTA, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedUnova_End
+LilycoveCity_ExpandedUnova_VICTINI::
+	msgbox LilycoveCity_ExpandedUnova_VICTINIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedUnova_End
+	setwildbattle SPECIES_VICTINI, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedUnova_End
+LilycoveCity_ExpandedUnova_End::
+	release
+	end
+LilycoveCity_ExpandedUnova_DoneText:
+	.string "The rare POKéMON have been found.$"
+LilycoveCity_ExpandedUnova_MELOETTAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MELOETTA?$"
+LilycoveCity_ExpandedUnova_VICTINIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge VICTINI?$"
