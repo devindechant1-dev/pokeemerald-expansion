@@ -148,6 +148,7 @@ RustboroCity_EventScript_DevonEmployee2::
 	end
 
 RustboroCity_EventScript_Woman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, RustboroCity_ExpandedGalar_Start
 	msgbox RustboroCity_Text_GymLeaderIsntEasyWithFire, MSGBOX_NPC
 	end
 
@@ -1333,3 +1334,58 @@ RustboroCity_ExpandedAlola_MELTANText:
 RustboroCity_ExpandedAlola_MELMETALText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge MELMETAL?$"
+
+RustboroCity_ExpandedGalar_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_TYPE_NULL
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedGalar_TYPE_NULL
+	getcaughtmon SPECIES_SILVALLY
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedGalar_SILVALLY
+	getcaughtmon SPECIES_REGIELEKI
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedGalar_REGIELEKI
+	getcaughtmon SPECIES_REGIDRAGO
+	goto_if_eq VAR_RESULT, FALSE, RustboroCity_ExpandedGalar_REGIDRAGO
+	msgbox RustboroCity_ExpandedGalar_DoneText, MSGBOX_DEFAULT
+	goto RustboroCity_ExpandedGalar_End
+RustboroCity_ExpandedGalar_TYPE_NULL::
+	msgbox RustboroCity_ExpandedGalar_TYPE_NULLText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedGalar_End
+	setwildbattle SPECIES_TYPE_NULL, 30
+	dowildbattle
+	goto RustboroCity_ExpandedGalar_End
+RustboroCity_ExpandedGalar_SILVALLY::
+	msgbox RustboroCity_ExpandedGalar_SILVALLYText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedGalar_End
+	setwildbattle SPECIES_SILVALLY, 50
+	dowildbattle
+	goto RustboroCity_ExpandedGalar_End
+RustboroCity_ExpandedGalar_REGIELEKI::
+	msgbox RustboroCity_ExpandedGalar_REGIELEKIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedGalar_End
+	setwildbattle SPECIES_REGIELEKI, 60
+	dowildbattle
+	goto RustboroCity_ExpandedGalar_End
+RustboroCity_ExpandedGalar_REGIDRAGO::
+	msgbox RustboroCity_ExpandedGalar_REGIDRAGOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, RustboroCity_ExpandedGalar_End
+	setwildbattle SPECIES_REGIDRAGO, 60
+	dowildbattle
+	goto RustboroCity_ExpandedGalar_End
+RustboroCity_ExpandedGalar_End::
+	release
+	end
+RustboroCity_ExpandedGalar_DoneText:
+	.string "The rare POKéMON have been found.$"
+RustboroCity_ExpandedGalar_TYPE_NULLText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TYPE: NULL?$"
+RustboroCity_ExpandedGalar_SILVALLYText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge SILVALLY?$"
+RustboroCity_ExpandedGalar_REGIELEKIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge REGIELEKI?$"
+RustboroCity_ExpandedGalar_REGIDRAGOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge REGIDRAGO?$"
