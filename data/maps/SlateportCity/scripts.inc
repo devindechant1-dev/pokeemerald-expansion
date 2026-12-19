@@ -700,6 +700,7 @@ SlateportCity_EventScript_Gabby::
 	end
 
 SlateportCity_EventScript_Man3::
+	goto_if_set FLAG_SYS_GAME_CLEAR, SlateportCity_ExpandedUnova_Start
 	msgbox SlateportCity_Text_WonderIfLighthouseStartlesPokemon, MSGBOX_NPC
 	end
 
@@ -1350,3 +1351,25 @@ SlateportCity_Text_TakingBattleTentChallenge:
 	.string "After all, a tough TRAINER is\n"
 	.string "the perfect fit for the BATTLE TENT!\p"
 	.string "Give it your best effort!$"
+
+SlateportCity_ExpandedUnova_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_GENESECT
+	goto_if_eq VAR_RESULT, FALSE, SlateportCity_ExpandedUnova_GENESECT
+	msgbox SlateportCity_ExpandedUnova_DoneText, MSGBOX_DEFAULT
+	goto SlateportCity_ExpandedUnova_End
+SlateportCity_ExpandedUnova_GENESECT::
+	msgbox SlateportCity_ExpandedUnova_GENESECTText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SlateportCity_ExpandedUnova_End
+	setwildbattle SPECIES_GENESECT, 50
+	dowildbattle
+	goto SlateportCity_ExpandedUnova_End
+SlateportCity_ExpandedUnova_End::
+	release
+	end
+SlateportCity_ExpandedUnova_DoneText:
+	.string "The rare POKéMON have been found.$"
+SlateportCity_ExpandedUnova_GENESECTText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge GENESECT?$"
