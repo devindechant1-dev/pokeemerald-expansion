@@ -50,6 +50,7 @@ MossdeepCity_EventScript_Girl::
 	end
 
 MossdeepCity_EventScript_Woman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_ExpandedSinnoh_Start
 	msgbox MossdeepCity_Text_SpecialSpaceCenterRock, MSGBOX_NPC
 	end
 
@@ -471,3 +472,47 @@ MossdeepCity_ExpandedLegend_RAIKOUText:
 MossdeepCity_ExpandedLegend_LUGIAText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge LUGIA?$"
+
+MossdeepCity_ExpandedSinnoh_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_JIRACHI
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedSinnoh_JIRACHI
+	getcaughtmon SPECIES_DEOXYS
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedSinnoh_DEOXYS
+	getcaughtmon SPECIES_CRESSELIA
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedSinnoh_CRESSELIA
+	msgbox MossdeepCity_ExpandedSinnoh_DoneText, MSGBOX_DEFAULT
+	goto MossdeepCity_ExpandedSinnoh_End
+MossdeepCity_ExpandedSinnoh_JIRACHI::
+	msgbox MossdeepCity_ExpandedSinnoh_JIRACHIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_JIRACHI, 50
+	dowildbattle
+	goto MossdeepCity_ExpandedSinnoh_End
+MossdeepCity_ExpandedSinnoh_DEOXYS::
+	msgbox MossdeepCity_ExpandedSinnoh_DEOXYSText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_DEOXYS, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedSinnoh_End
+MossdeepCity_ExpandedSinnoh_CRESSELIA::
+	msgbox MossdeepCity_ExpandedSinnoh_CRESSELIAText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_CRESSELIA, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedSinnoh_End
+MossdeepCity_ExpandedSinnoh_End::
+	release
+	end
+MossdeepCity_ExpandedSinnoh_DoneText:
+	.string "The rare POKéMON have been found.$"
+MossdeepCity_ExpandedSinnoh_JIRACHIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge JIRACHI?$"
+MossdeepCity_ExpandedSinnoh_DEOXYSText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge DEOXYS?$"
+MossdeepCity_ExpandedSinnoh_CRESSELIAText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge CRESSELIA?$"
