@@ -122,6 +122,7 @@ LilycoveCity_EventScript_ExpertM2AquaGone::
 	end
 
 LilycoveCity_EventScript_Sailor1::
+	goto_if_set FLAG_SYS_GAME_CLEAR, LilycoveCity_ExpandedSinnoh_Start
 	msgbox LilycoveCity_Text_HeardTowerCalledSkyPillar, MSGBOX_NPC
 	end
 
@@ -777,3 +778,36 @@ LilycoveCity_ExpandedLegend_DoneText:
 LilycoveCity_ExpandedLegend_MEWText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge MEW?$"
+
+LilycoveCity_ExpandedSinnoh_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_DARKRAI
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedSinnoh_DARKRAI
+	getcaughtmon SPECIES_AZELF
+	goto_if_eq VAR_RESULT, FALSE, LilycoveCity_ExpandedSinnoh_AZELF
+	msgbox LilycoveCity_ExpandedSinnoh_DoneText, MSGBOX_DEFAULT
+	goto LilycoveCity_ExpandedSinnoh_End
+LilycoveCity_ExpandedSinnoh_DARKRAI::
+	msgbox LilycoveCity_ExpandedSinnoh_DARKRAIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_DARKRAI, 60
+	dowildbattle
+	goto LilycoveCity_ExpandedSinnoh_End
+LilycoveCity_ExpandedSinnoh_AZELF::
+	msgbox LilycoveCity_ExpandedSinnoh_AZELFText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LilycoveCity_ExpandedSinnoh_End
+	setwildbattle SPECIES_AZELF, 50
+	dowildbattle
+	goto LilycoveCity_ExpandedSinnoh_End
+LilycoveCity_ExpandedSinnoh_End::
+	release
+	end
+LilycoveCity_ExpandedSinnoh_DoneText:
+	.string "The rare POKéMON have been found.$"
+LilycoveCity_ExpandedSinnoh_DARKRAIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge DARKRAI?$"
+LilycoveCity_ExpandedSinnoh_AZELFText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge AZELF?$"
