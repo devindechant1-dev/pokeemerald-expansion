@@ -33,6 +33,7 @@ FortreeCity_EventScript_Girl::
 	end
 
 FortreeCity_EventScript_OldMan::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FortreeCity_ExpandedLegend_Start
 	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
 	end
 
@@ -154,3 +155,36 @@ FortreeCity_Text_GymSign:
 	.string "“The bird user taking flight into\n"
 	.string "the world.”$"
 
+
+FortreeCity_ExpandedLegend_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_SUICUNE
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedLegend_SUICUNE
+	getcaughtmon SPECIES_CELEBI
+	goto_if_eq VAR_RESULT, FALSE, FortreeCity_ExpandedLegend_CELEBI
+	msgbox FortreeCity_ExpandedLegend_DoneText, MSGBOX_DEFAULT
+	goto FortreeCity_ExpandedLegend_End
+FortreeCity_ExpandedLegend_SUICUNE::
+	msgbox FortreeCity_ExpandedLegend_SUICUNEText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedLegend_End
+	setwildbattle SPECIES_SUICUNE, 60
+	dowildbattle
+	goto FortreeCity_ExpandedLegend_End
+FortreeCity_ExpandedLegend_CELEBI::
+	msgbox FortreeCity_ExpandedLegend_CELEBIText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_ExpandedLegend_End
+	setwildbattle SPECIES_CELEBI, 50
+	dowildbattle
+	goto FortreeCity_ExpandedLegend_End
+FortreeCity_ExpandedLegend_End::
+	release
+	end
+FortreeCity_ExpandedLegend_DoneText:
+	.string "The rare POKéMON have been found.$"
+FortreeCity_ExpandedLegend_SUICUNEText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge SUICUNE?$"
+FortreeCity_ExpandedLegend_CELEBIText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge CELEBI?$"
