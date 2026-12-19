@@ -26,6 +26,7 @@ FallarborTown_EventScript_Girl::
 	end
 
 FallarborTown_EventScript_Gentleman::
+	goto_if_set FLAG_SYS_GAME_CLEAR, FallarborTown_ExpandedLegend_Start
 	msgbox FallarborTown_Text_HaveYouChallengedFlannery, MSGBOX_NPC
 	end
 
@@ -93,3 +94,36 @@ FallarborTown_Text_MoveTutorSign:
 	.string "MOVE TUTOR'S HOUSE\n"
 	.string "“New moves taught to POKéMON.”$"
 
+
+FallarborTown_ExpandedLegend_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_ARTICUNO
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ExpandedLegend_ARTICUNO
+	getcaughtmon SPECIES_MEWTWO
+	goto_if_eq VAR_RESULT, FALSE, FallarborTown_ExpandedLegend_MEWTWO
+	msgbox FallarborTown_ExpandedLegend_DoneText, MSGBOX_DEFAULT
+	goto FallarborTown_ExpandedLegend_End
+FallarborTown_ExpandedLegend_ARTICUNO::
+	msgbox FallarborTown_ExpandedLegend_ARTICUNOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FallarborTown_ExpandedLegend_End
+	setwildbattle SPECIES_ARTICUNO, 60
+	dowildbattle
+	goto FallarborTown_ExpandedLegend_End
+FallarborTown_ExpandedLegend_MEWTWO::
+	msgbox FallarborTown_ExpandedLegend_MEWTWOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FallarborTown_ExpandedLegend_End
+	setwildbattle SPECIES_MEWTWO, 70
+	dowildbattle
+	goto FallarborTown_ExpandedLegend_End
+FallarborTown_ExpandedLegend_End::
+	release
+	end
+FallarborTown_ExpandedLegend_DoneText:
+	.string "The rare POKéMON have been found.$"
+FallarborTown_ExpandedLegend_ARTICUNOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge ARTICUNO?$"
+FallarborTown_ExpandedLegend_MEWTWOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge MEWTWO?$"
