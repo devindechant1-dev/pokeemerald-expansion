@@ -247,6 +247,7 @@ MossdeepCity_EventScript_DeclineKingsRock::
 	end
 
 MossdeepCity_EventScript_BlackBelt::
+	goto_if_set FLAG_SYS_GAME_CLEAR, MossdeepCity_ExpandedUnova_Start
 	msgbox MossdeepCity_Text_SootopolisNewGymLeader, MSGBOX_NPC
 	end
 
@@ -516,3 +517,58 @@ MossdeepCity_ExpandedSinnoh_DEOXYSText:
 MossdeepCity_ExpandedSinnoh_CRESSELIAText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge CRESSELIA?$"
+
+MossdeepCity_ExpandedUnova_Start::
+	lock
+	faceplayer
+	getcaughtmon SPECIES_COBALION
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedUnova_COBALION
+	getcaughtmon SPECIES_TERRAKION
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedUnova_TERRAKION
+	getcaughtmon SPECIES_VIRIZION
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedUnova_VIRIZION
+	getcaughtmon SPECIES_KELDEO
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_ExpandedUnova_KELDEO
+	msgbox MossdeepCity_ExpandedUnova_DoneText, MSGBOX_DEFAULT
+	goto MossdeepCity_ExpandedUnova_End
+MossdeepCity_ExpandedUnova_COBALION::
+	msgbox MossdeepCity_ExpandedUnova_COBALIONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedUnova_End
+	setwildbattle SPECIES_COBALION, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedUnova_End
+MossdeepCity_ExpandedUnova_TERRAKION::
+	msgbox MossdeepCity_ExpandedUnova_TERRAKIONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedUnova_End
+	setwildbattle SPECIES_TERRAKION, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedUnova_End
+MossdeepCity_ExpandedUnova_VIRIZION::
+	msgbox MossdeepCity_ExpandedUnova_VIRIZIONText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedUnova_End
+	setwildbattle SPECIES_VIRIZION, 60
+	dowildbattle
+	goto MossdeepCity_ExpandedUnova_End
+MossdeepCity_ExpandedUnova_KELDEO::
+	msgbox MossdeepCity_ExpandedUnova_KELDEOText, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, MossdeepCity_ExpandedUnova_End
+	setwildbattle SPECIES_KELDEO, 50
+	dowildbattle
+	goto MossdeepCity_ExpandedUnova_End
+MossdeepCity_ExpandedUnova_End::
+	release
+	end
+MossdeepCity_ExpandedUnova_DoneText:
+	.string "The rare POKéMON have been found.$"
+MossdeepCity_ExpandedUnova_COBALIONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge COBALION?$"
+MossdeepCity_ExpandedUnova_TERRAKIONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge TERRAKION?$"
+MossdeepCity_ExpandedUnova_VIRIZIONText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge VIRIZION?$"
+MossdeepCity_ExpandedUnova_KELDEOText:
+	.string "A rare POKéMON has appeared!\p"
+	.string "Will you challenge KELDEO?$"
