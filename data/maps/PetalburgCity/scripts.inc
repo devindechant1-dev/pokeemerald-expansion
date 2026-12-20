@@ -695,6 +695,7 @@ PetalburgCity_Movement_PlayerWatchScottExit3:
 	step_end
 
 PetalburgCity_EventScript_GymBoy::
+	goto_if_set FLAG_BADGE05_GET, PetalburgCity_ExpandedMegaRing
 	msgbox PetalburgCity_Text_AreYouRookieTrainer, MSGBOX_NPC
 	end
 
@@ -830,3 +831,19 @@ PetalburgCity_ExpandedPaldea_Gentleman_PECHARUNTText:
 	.string "A rare POKéMON has appeared!\p"
 	.string "Will you challenge\n"
 	.string "PECHARUNT?$"
+
+PetalburgCity_ExpandedMegaRing::
+	lock
+	faceplayer
+	checkitem ITEM_MEGA_RING, 1
+	goto_if_eq VAR_RESULT, TRUE, PetalburgCity_ExpandedMegaRingDone
+	msgbox PetalburgCity_ExpandedMegaRingText, MSGBOX_DEFAULT
+	giveitem ITEM_MEGA_RING
+PetalburgCity_ExpandedMegaRingDone::
+	msgbox PetalburgCity_ExpandedMegaRingHint, MSGBOX_DEFAULT
+	release
+	end
+PetalburgCity_ExpandedMegaRingText:
+	.string "You beat NORMAN! Take this MEGA RING.$"
+PetalburgCity_ExpandedMegaRingHint:
+	.string "Find MEGA STONES to unlock new power.$"
