@@ -2575,18 +2575,18 @@
               },
               {
                 "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_TORKOAL"
-              },
-              {
-                "min_level": 16,
                 "max_level": 16,
-                "species": "SPECIES_TORKOAL"
+                "species": "SPECIES_MAGBY"
               },
               {
                 "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_GRIMER"
+                "max_level": 16,
+                "species": "SPECIES_MAGBY"
+              },
+              {
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_MAGBY"
               },
               {
                 "min_level": 14,
@@ -3346,9 +3346,9 @@
                 "species": "SPECIES_MAGNEMITE"
               },
               {
-                "min_level": 25,
+                "min_level": 22,
                 "max_level": 25,
-                "species": "SPECIES_VOLTORB"
+                "species": "SPECIES_ELEKID"
               },
               {
                 "min_level": 25,
@@ -6872,9 +6872,9 @@
                 "species": "SPECIES_MAGNEMITE"
               },
               {
-                "min_level": 25,
+                "min_level": 22,
                 "max_level": 25,
-                "species": "SPECIES_VOLTORB"
+                "species": "SPECIES_ELEKID"
               },
               {
                 "min_level": 25,
@@ -9196,14 +9196,14 @@
                 "species": "SPECIES_CETODDLE"
               },
               {
-                "min_level": 30,
+                "min_level": 26,
                 "max_level": 30,
-                "species": "SPECIES_GOLBAT"
+                "species": "SPECIES_SMOOCHUM"
               },
               {
-                "min_level": 28,
-                "max_level": 28,
-                "species": "SPECIES_SNORUNT"
+                "min_level": 26,
+                "max_level": 30,
+                "species": "SPECIES_SMOOCHUM"
               },
               {
                 "min_level": 32,
@@ -9211,9 +9211,9 @@
                 "species": "SPECIES_GOLBAT"
               },
               {
-                "min_level": 30,
+                "min_level": 26,
                 "max_level": 30,
-                "species": "SPECIES_SNORUNT"
+                "species": "SPECIES_SMOOCHUM"
               }
             ]
           }
